@@ -1,0 +1,82 @@
+/* Kezar pages: deep navy with frosted-glass panels and a cyan accent, matching the app. */
+:root {
+    --bg-top: #0e1424;
+    --bg-bottom: #05070f;
+    --panel: rgba(191, 230, 255, 0.06);
+    --panel-edge: rgba(255, 255, 255, 0.12);
+    --text: #eef6ff;
+    --muted: #a9b9cc;
+    --accent: #37d5f2;
+    --accent-2: #3b74fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 50% -10%, rgba(55, 213, 242, 0.12), transparent 60%),
+                linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.kz-nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    font-size: 15px;
+}
+.kz-nav__brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
+.kz-nav__brand img { width: 30px; height: 30px; border-radius: 8px; }
+.kz-nav__spacer { flex: 1; }
+.kz-nav a:not(.kz-nav__brand) { color: var(--muted); }
+
+.kz-main { max-width: 920px; margin: 0 auto; padding: 8px 24px 64px; }
+
+.kz-hero { display: flex; gap: 32px; align-items: center; padding: 40px 0 28px; flex-wrap: wrap; }
+.kz-hero img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 20px 60px rgba(55, 213, 242, 0.25); }
+.kz-hero h1 { margin: 0 0 6px; font-size: clamp(36px, 6vw, 56px); letter-spacing: -0.02em; }
+.kz-hero p { margin: 0; color: var(--muted); font-size: 19px; max-width: 520px; }
+
+.kz-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #04202a;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.kz-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 20px;
+    padding: 26px 28px;
+    margin: 18px 0;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+.kz-panel h2 { margin-top: 0; font-size: 22px; }
+.kz-panel h3 { margin-bottom: 4px; font-size: 17px; }
+
+.kz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.kz-grid .kz-panel { margin: 0; }
+.kz-grid .kz-panel p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.kz-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kz-table th, .kz-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--panel-edge); vertical-align: top; }
+.kz-table th { color: var(--muted); font-weight: 600; }
+
+.kz-muted { color: var(--muted); }
+.kz-footer { max-width: 920px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--panel-edge); }

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
     <title>Kezar Privacy Policy</title>
-    <meta content="How Kezar, the iPhone keyboard, handles your data. What you type stays on your iPhone. No ads, no analytics, no tracking." name="description">
+    <meta content="How Kezar, the iPhone keyboard, handles your data. What you type stays on your iPhone. No ads, no tracking, no selling data." name="description">
     <meta content="#0e1424" name="theme-color">
     <meta content="Kezar Privacy Policy" property="og:title">
-    <meta content="What you type stays on your iPhone. No ads, no analytics, no tracking." property="og:description">
+    <meta content="What you type stays on your iPhone. No ads, no tracking, no selling data." property="og:description">
     <meta content="https://knivier.com/src/images/kezar-icon.png" property="og:image">
     <meta content="https://knivier.com/kezar-privacy.html" property="og:url">
     <meta content="website" property="og:type">
@@ -50,7 +50,7 @@
     </nav>
 
     <section class="kz-panel">
-        <p style="margin-top:0">Kezar is a keyboard for iPhone. This policy explains what Kezar stores, where, and why. The short version: <strong>what you type stays on your iPhone.</strong> If you choose to sign in, Kezar backs up the words it has learned, your settings and monthly totals of your typing speed and accuracy to your account so they can sync across your devices. Kezar has no ads, no analytics and no tracking, and never sells data.</p>
+        <p style="margin-top:0">Kezar is a keyboard for iPhone. This policy explains what Kezar stores, where, and why. The short version: <strong>what you type stays on your iPhone.</strong> If you choose to sign in, Kezar backs up the words it has learned, your settings and monthly totals of your typing speed and accuracy to your account so they can sync across your devices. To keep Kezar free, it also uses typing data to improve the keyboard: totals from your iPhone, never what you type (see <a href="#improve">Help improve Kezar</a>). You can turn that off. Kezar has no ads and no tracking, never sells data, and never shares it with third parties or uses it for advertising.</p>
     </section>
 
     <section class="kz-panel" id="on-iphone" aria-labelledby="h-on-iphone">
@@ -60,7 +60,7 @@
             <li><strong>Translation</strong> uses Apple's on-device translation. The text you translate doesn't leave your iPhone.</li>
             <li><strong>Theme photos</strong> you pick for a background stay on your iPhone.</li>
             <li><strong>How you type.</strong> If you're signed in with learning on, Kezar learns where you touch each key, which slips you make most, and corrections you've undone, to correct you better. This is kept only on your iPhone, is never backed up or synced, and Delete all data removes it.</li>
-            <li><strong>How you swipe.</strong> If you're signed in with learning on, Kezar learns where you tend to start and end your swipes, from the words you keep, so it reads your swipes better. Like the rest of how you type, this is kept only on your iPhone, is never backed up or synced, and Delete all data removes it.</li>
+            <li><strong>How you swipe.</strong> If you're signed in with learning on and Learn how I swipe is on (it is unless you turn it off in Settings › Keys &amp; gestures), the SwipeV2 engine keeps your recent swipes, the word you kept and the path your finger took (the last 500 at most), and learns where you tend to start and end your swipes. These swipes are kept only on your iPhone: they are never backed up, synced or sent anywhere. Nothing is kept in incognito or in password or verification-code fields. Turning Learn how I swipe off, or Delete all data, deletes them and what was learned from them.</li>
             <li><strong>Verification codes.</strong> In a verification-code field, if Full Access is on, the keyboard asks iOS whether the clipboard holds a number, without reading what's on it. If it does, Kezar offers Paste code. The clipboard is read only when you tap Paste code, and the code goes straight into the field. Nothing is stored or sent anywhere.</li>
             <li><strong>Neural Kezar</strong> (Labs, dev accounts only for now). When it's on and you're signed in with learning on, Kezar learns which words go with which subjects, which words you use together, how you move between subjects, and how often you use acronyms like lol or idk (and whether in capitals), so suggestions follow what you're talking about. This is kept only on your iPhone, is never backed up or synced, and Delete all data removes it. What it works out about the current conversation is kept in memory only and forgotten when you move to another text field.</li>
             <li><strong>Keyboard brain.</strong> The Stats tab draws a map of the topics you write about most and most recently, built on your iPhone from the words Kezar has learned. The map itself is never uploaded, and clearing what Kezar learned clears it.</li>
@@ -85,6 +85,20 @@
         <p>This data is stored with Supabase (our database provider). Only you can read your data. The database enforces this per account.</p>
         <p id="percentiles"><strong>Kezar-wide percentiles.</strong> To show how your speed compares, the database works out anonymous figures from the monthly averages of every signed-in Kezar user: roughly what share of people type slower than you (rounded to the nearest 5%), roughly how many people are counted, and how many people type at each speed in 5 WPM steps. Your own place is worked out from your own totals, so no one can look up where any other speed falls. No one can see another person's speed, account or totals, and nothing is shown at all until at least 50 people are counted for that month. From version 1.2, signed-in accounts always count towards these figures: your monthly averages help us improve Kezar. We never see your words, just these totals. If you're not signed in, your stats stay on your iPhone.</p>
         <p>Kezar does <strong>not</strong> upload your messages, full sentences you type, or anything from other apps.</p>
+    </section>
+
+    <section class="kz-panel" id="improve" aria-labelledby="h-improve">
+        <h2 id="h-improve">Help improve Kezar</h2>
+        <p>To keep Kezar free, it uses your typing data to improve the keyboard. This is on by default (Settings › Typing › Help improve Kezar). At most once a day, the Kezar app (never the keyboard itself) sends totals worked out on your iPhone:</p>
+        <ul>
+            <li>for each letter key, how far from its centre your taps land on average and how spread out they are;</li>
+            <li>for each kind of slip (a neighbouring key, another key, a missed, extra, swapped or doubled letter), how often it happened;</li>
+            <li>where you tend to start and end swipes, relative to the first and last letter;</li>
+            <li>the app version and build, which engine you use, and whether Neural Kezar and SwipeV2 are on;</li>
+            <li>a random ID made for this install of the app, which isn't linked to you or your account (a new one is made if you turn this off and on again, or Delete all data).</li>
+        </ul>
+        <p>It never sends what you type, keystrokes, the words Kezar has learned, the paths of your swipes, your clipboard, or anything from incognito or from password or verification-code fields. We use these totals only to improve Kezar's keyboard. They are not sold, shared with third parties or used for advertising, and nobody can read them back through the app.</p>
+        <p><strong>Turning it off.</strong> Turn off Help improve Kezar and nothing more is sent. Kezar then uses the Adaptivia engine only: the Ultravia engine (with SwipeV2) and Classica need Help improve Kezar.</p>
     </section>
 
     <section class="kz-panel" id="gifs" aria-labelledby="h-gifs">

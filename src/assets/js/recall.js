@@ -22,61 +22,62 @@
   let current;
   let timer;
 
+  // A killed browser tab can be restored straight into the same expensive render.
+  // After an interrupted load, leave the archive navigable without opening a frame.
+  const guardKey = 'recall-preview-start';
+  let guardTimer;
+  let paused = false;
+  try {
+    const started = Number(sessionStorage.getItem(guardKey));
+    paused = started > 0 && Date.now() - started < 30000;
+  } catch { /* Storage is optional. */ }
+
+  function disarmGuard() {
+    clearTimeout(guardTimer);
+    try { sessionStorage.removeItem(guardKey); } catch {}
+  }
+  function armGuard() {
+    clearTimeout(guardTimer);
+    try { sessionStorage.setItem(guardKey, String(Date.now())); } catch {}
+    guardTimer = setTimeout(disarmGuard, 30000);
+  }
+  // Keep the timestamp across rapid reloads, including browsers that fire pagehide.
+  window.addEventListener('pagehide', () => {
+    clearTimeout(guardTimer);
+    stop();
+  });
+
   function fit(screen) {
-    if (!screen.clientWidth) return;
-    const phone = document.body.classList.contains('phone') && screen.closest('.pane');
-    const width = phone ? 390 : 1280;
+    const frame = screen.firstElementChild;
+    if (!frame || !screen.clientWidth || !screen.clientHeight) return;
+    const width = document.body.classList.contains('phone') ? 390 : 1280;
     const scale = screen.clientWidth / width;
-    for (const frame of screen.children) {
-      frame.width = width;
-      frame.height = Math.ceil(screen.clientHeight / scale);
-      frame.style.transform = 'scale(' + scale + ')';
-    }
+    const height = Math.ceil(screen.clientHeight / scale);
+    if (+frame.width !== width) frame.width = width;
+    if (+frame.height !== height) frame.height = height;
+    frame.style.transform = 'scale(' + scale + ')';
   }
 
   const observer = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
-  function mount(screen, edition, miniature = false, direction = 1) {
-    // Keep visited pages mounted so returning to a date preserves its scroll position.
-    if (!miniature) {
-      screen.dataset.commit = edition.commit;
-      const cached = Array.from(screen.children).find(item => item.dataset.commit === edition.commit);
-      if (cached) {
-        if (cached.className !== 'pending') reveal(screen, cached, direction);
-        return;
-      }
-    }
+  function mount(screen, edition, direction = 1) {
+    if (paused) return;
+    armGuard();
+    // A hidden iframe still owns a full document and decoded images. Never cache it.
+    screen.replaceChildren();
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', '');
     frame.title = label(edition);
-    if (miniature) {
-      frame.tabIndex = -1;
-      frame.setAttribute('aria-hidden', 'true');
-      frame.setAttribute('scrolling', 'no');
-    } else {
-      frame.dataset.commit = edition.commit;
-      frame.inert = true;
-      frame.className = 'pending';
-      frame.onload = () => {
-        frame.className = 'parked';
-        if (frame.isConnected && screen.dataset.commit === edition.commit) {
-          reveal(screen, frame, direction);
-        }
-      };
-    }
-    frame.srcdoc = edition.html.replace(/recall-image:([a-f0-9]+)/g,
+    frame.style.setProperty('--offset', direction * 28 + 'px');
+    frame.className = 'arriving';
+    // Avoid expensive full-page compositing layers on high-density phone displays.
+    const html = compact.matches ? edition.html.replace('</head>',
+      '<style>*,*::before,*::after{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style></head>') : edition.html;
+    frame.srcdoc = html.replace(/recall-image:([a-f0-9]+)/g,
       (_, blob) => window.SITE_RECALL_IMAGES[blob]);
+    screen.dataset.commit = edition.commit;
     screen.append(frame);
     fit(screen);
     observer.observe(screen);
-  }
-
-  function reveal(screen, active, direction) {
-    for (const frame of screen.children) {
-      if (frame.className === 'pending') continue;
-      frame.inert = frame !== active;
-      frame.className = frame === active ? 'arriving' : 'parked';
-    }
-    active.style.setProperty('--offset', direction * 28 + 'px');
   }
 
   function switchSite(link) {
@@ -111,12 +112,16 @@
     card.className = 'frame';
     card.title = label(edition);
     card.setAttribute('aria-label', date(edition) + ', ' + edition.title);
-    const screen = document.createElement('span');
-    screen.className = 'screen';
+    // The strip is a set of labels, never a second copy of the archive.
+    const tile = document.createElement('span');
+    tile.className = 'tile';
+    tile.style.setProperty('--shade', colors[site][i % colors[site].length]);
+    const number = document.createElement('small');
+    number.textContent = String(i + 1).padStart(2, '0');
+    tile.append(number, edition.title);
     const sameMonth = editions.some(other => other !== edition && other.date.slice(0, 7) === edition.date.slice(0, 7));
-    card.append(screen, date(edition, sameMonth, true));
+    card.append(tile, date(edition, sameMonth, true));
     $('#film').append(card);
-    mount(screen, edition, true);
     card.onclick = () => choose(i);
     picker.add(new Option(label(edition), i));
     return card;
@@ -134,7 +139,7 @@
     if (+picker.value === current) picker.value = current === 0 ? last : 0;
     const edition = editions[picker.value];
     const screen = $('#reference .screen');
-    if (screen.dataset.commit !== edition.commit) mount(screen, edition);
+    if (!screen.firstElementChild || screen.dataset.commit !== edition.commit) mount(screen, edition);
   }
 
   function indicate(index) {
@@ -165,7 +170,7 @@
     $('#prev').disabled = index === 0;
     $('#next').disabled = index === last;
     document.body.style.setProperty('--glow', colors[site][index % colors[site].length]);
-    mount($('#selected .screen'), edition, false, direction);
+    mount($('#selected .screen'), edition, direction);
     showReference();
     if (!initial && !reduced.matches) {
       for (const node of [$('.selection'), $('#story')]) {
@@ -178,7 +183,7 @@
     const hash = '#' + site + '/' + edition.commit.slice(0, 7);
     // Returning to a menu resumes the last edition viewed in that archive.
     $('.sites [aria-current]').href = hash;
-    if (location.hash !== hash) history.replaceState(null, '', hash);
+    if (!initial && location.hash !== hash) history.replaceState(null, '', hash);
   }
 
   function stop() {
@@ -223,6 +228,12 @@
     const active = $('#reference').hidden;
     $('#reference').hidden = $('#current-label').hidden = !active;
     compare.setAttribute('aria-pressed', active);
+    if (!active) {
+      const screen = $('#reference .screen');
+      observer.unobserve(screen);
+      screen.replaceChildren();
+      delete screen.dataset.commit;
+    }
     showReference();
   };
   const mobile = $('#mobile');
@@ -253,7 +264,12 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   window.addEventListener('blur', stop);
-  window.addEventListener('resize', center);
+  let stripWidth = historyView.clientWidth;
+  window.addEventListener('resize', () => {
+    if (historyView.clientWidth === stripWidth) return;
+    stripWidth = historyView.clientWidth;
+    center();
+  });
   function restore() {
     const [name, revision] = location.hash.slice(1).split('/');
     const link = Array.from(sites).find(item => item.dataset.site === name) || sites[0];
@@ -262,6 +278,17 @@
     const index = editions.findIndex(item => item.commit.slice(0, 7) === (revision || name));
     choose(index < 0 ? last : index);
   }
+  function displayRecovery() {
+    $('#recovery').hidden = !paused;
+    $('.stage').hidden = paused;
+    for (const control of [play, compare, mobile, expand]) control.disabled = paused;
+  }
+  $('#resume').onclick = () => {
+    paused = false;
+    displayRecovery();
+    mount($('#selected .screen'), editions[current]);
+  };
+  displayRecovery();
   window.addEventListener('hashchange', restore);
   restore();
 })();

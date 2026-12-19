@@ -1,5 +1,6 @@
 :root {
   color-scheme:dark;
+  overscroll-behavior-y:contain;
   --ink:#faf7f4;
   --muted:#bab9c6;
   --accent:#ff875f;
@@ -12,7 +13,7 @@
 * {box-sizing:border-box}
 [hidden] {display:none!important}
 body {margin:0;padding:0 clamp(14px,2.6vw,64px) 20px;min-height:100vh;background:radial-gradient(ellipse at 26% 25%,#27244288,transparent 55%)}
-body::before {content:"";position:fixed;z-index:-1;inset:12% 4% 15% 42%;border-radius:50%;background:var(--glow);filter:blur(110px);opacity:.55;transition:background .5s}
+body::before {content:"";position:fixed;z-index:-1;inset:12% 4% 15% 42%;border-radius:50%;background:radial-gradient(ellipse,var(--glow),transparent 70%);opacity:.55}
 header,main {max-width:1860px;margin:auto}
 h1,h2,p {margin:0}
 a {color:inherit;text-decoration:none}
@@ -52,9 +53,13 @@ svg {width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:r
 #strip::-webkit-scrollbar {display:none}
 #film {min-width:calc(var(--count) * 132px);display:grid;grid-template-columns:repeat(var(--count),1fr)}
 .frame {scroll-snap-align:center;display:flex;flex-direction:column;background:none;height:auto;border:0;gap:6px;min-width:0;color:var(--muted);font:12px ui-monospace,monospace;padding:0 5px 4px}
-.frame .screen {width:100%;aspect-ratio:1.85;max-height:122px;border-radius:11px;opacity:.62;transition:transform .36s,opacity .3s,box-shadow .36s;pointer-events:none}
-.frame:hover .screen,.frame[aria-current] .screen {opacity:1;transform:translateY(-4px)}
-.frame[aria-current] .screen {box-shadow:0 0 0 2px var(--accent),0 0 25px color-mix(in srgb,var(--accent) 17%,transparent)}
+.tile {display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;width:100%;height:92px;padding:10px 12px;border-radius:11px;color:var(--ink);background:linear-gradient(135deg,var(--shade),#14141d);box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1.15 system-ui,sans-serif;opacity:.74;transition:transform .25s,opacity .2s}
+.tile small {font:12px ui-monospace,monospace;color:var(--muted)}
+.frame:hover .tile,.frame[aria-current] .tile {opacity:1;transform:translateY(-3px)}
+.frame[aria-current] .tile {box-shadow:0 0 0 2px var(--accent)}
+.frame[aria-current] small {color:var(--accent)}
+#recovery {text-align:center;padding:40px 20px;background:#ffffff08;border-radius:18px}
+#resume {padding:0 16px;margin:16px auto 0;color:var(--accent)}
 .frame[aria-current] {color:var(--accent)}
 #rail {height:32px;position:relative;display:flex;align-items:center}
 #rail::before {content:"";position:absolute;inset:11px 0;background:repeating-linear-gradient(90deg,#ffffff48 0 1px,transparent 1px 7px)}
@@ -75,8 +80,6 @@ h2 {font-size:clamp(20px,2vw,28px);line-height:1.2;letter-spacing:-.04em}
 .screen {position:relative;overflow:hidden;background:#14151e;border-radius:18px;box-shadow:0 0 0 1px var(--line)}
 .pane .screen {flex:1;width:100%;box-shadow:0 0 0 1px var(--line),0 18px 45px #0004}
 iframe {position:absolute;top:0;left:0;transform-origin:0 0;border:0}
-iframe.pending,iframe.parked {visibility:hidden;pointer-events:none}
-iframe.parked {transition:visibility 0s .42s}
 .pane iframe.arriving {z-index:1;animation:arrive .42s cubic-bezier(.22,.8,.28,1)}
 @keyframes arrive {from {opacity:0;translate:var(--offset) 0}}
 @keyframes rise {from {opacity:0;transform:translateY(8px)}}
@@ -120,6 +123,7 @@ footer a {text-decoration:underline}
   .pane {min-height:0}
   .caption {align-items:start;flex-direction:column;gap:10px;font-size:14px}
   .frame {font-size:11px}
+  .tile {font-size:13px;padding:8px}
   .expanded .selection {display:none}
   .expanded .stage {height:auto}
 }

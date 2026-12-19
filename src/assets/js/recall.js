@@ -36,6 +36,15 @@
 
   const observer = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
   function mount(screen, edition, miniature = false, direction = 1) {
+    // Keep visited pages mounted so returning to a date preserves its scroll position.
+    if (!miniature) {
+      screen.dataset.commit = edition.commit;
+      const cached = Array.from(screen.children).find(item => item.dataset.commit === edition.commit);
+      if (cached) {
+        if (cached.className !== 'pending') reveal(screen, cached, direction);
+        return;
+      }
+    }
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', '');
     frame.title = label(edition);
@@ -44,21 +53,13 @@
       frame.setAttribute('aria-hidden', 'true');
       frame.setAttribute('scrolling', 'no');
     } else {
-      // Keep the visible page in place while its replacement loads, even during rapid scrubbing.
-      screen.querySelector('.pending')?.remove();
-      const previous = screen.lastElementChild;
+      frame.dataset.commit = edition.commit;
+      frame.inert = true;
       frame.className = 'pending';
-      frame.style.setProperty('--offset', direction * 28 + 'px');
       frame.onload = () => {
-        if (!frame.isConnected) return;
-        frame.className = 'arriving';
-        if (!previous) return;
-        if (reduced.matches) previous.remove();
-        else {
-          previous.inert = true;
-          frame.addEventListener('animationend', () => previous.remove(), { once: true });
-          // A subsequent selection or motion preference change can cancel the animation.
-          setTimeout(() => previous.remove(), 500);
+        frame.className = 'parked';
+        if (frame.isConnected && screen.dataset.commit === edition.commit) {
+          reveal(screen, frame, direction);
         }
       };
     }
@@ -67,6 +68,15 @@
     screen.append(frame);
     fit(screen);
     observer.observe(screen);
+  }
+
+  function reveal(screen, active, direction) {
+    for (const frame of screen.children) {
+      if (frame.className === 'pending') continue;
+      frame.inert = frame !== active;
+      frame.className = frame === active ? 'arriving' : 'parked';
+    }
+    active.style.setProperty('--offset', direction * 28 + 'px');
   }
 
   function switchSite(link) {
@@ -89,6 +99,7 @@
     $('#film').replaceChildren();
     picker.replaceChildren();
     // Never compare a project against a different website, even for shared commits.
+    $('#selected .screen').replaceChildren();
     const reference = $('#reference .screen');
     reference.replaceChildren();
     delete reference.dataset.commit;
@@ -111,8 +122,8 @@
     return card;
   }
 
-  function center(smooth = false) {
-    const box = cards[current].getBoundingClientRect();
+  function center(smooth = false, index = current) {
+    const box = cards[index].getBoundingClientRect();
     const left = historyView.scrollLeft + box.left + box.width / 2
       - historyView.getBoundingClientRect().left - historyView.clientWidth / 2;
     historyView.scrollTo({ left, behavior: smooth === true && !reduced.matches ? 'smooth' : 'auto' });
@@ -123,10 +134,19 @@
     if (+picker.value === current) picker.value = current === 0 ? last : 0;
     const edition = editions[picker.value];
     const screen = $('#reference .screen');
-    if (screen.dataset.commit !== edition.commit) {
-      mount(screen, edition);
-      screen.dataset.commit = edition.commit;
-    }
+    if (screen.dataset.commit !== edition.commit) mount(screen, edition);
+  }
+
+  function indicate(index) {
+    const edition = editions[index];
+    rail.setAttribute('aria-valuetext', date(edition) + ', ' + edition.title);
+    cards.forEach((card, i) => {
+      if (i === index) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    });
+    $('time').textContent = date(edition);
+    $('time').dateTime = edition.date;
+    $('h2').textContent = edition.title;
   }
 
   function show(index, scroll = true) {
@@ -136,15 +156,8 @@
     current = index;
     const edition = editions[index];
     rail.value = index;
-    rail.setAttribute('aria-valuetext', date(edition) + ', ' + edition.title);
-    cards.forEach((card, i) => {
-      if (i === index) card.setAttribute('aria-current', 'true');
-      else card.removeAttribute('aria-current');
-      picker.options[i].disabled = i === index;
-    });
-    $('time').textContent = date(edition);
-    $('time').dateTime = edition.date;
-    $('h2').textContent = edition.title;
+    indicate(index);
+    Array.from(picker.options).forEach((option, i) => { option.disabled = i === index; });
     $('#story').textContent = edition.caption;
     $('#current-label').textContent = label(edition);
     $('#source').href = 'https://github.com/knivier/knivier.github.io/commit/' + edition.commit;
@@ -188,7 +201,20 @@
       if (current === last) stop();
     }, 4500);
   };
-  rail.oninput = () => choose(+rail.value);
+  // Input tracks the thumb. Only a committed change can touch the URL or either preview.
+  rail.onpointerdown = stop;
+  rail.oninput = () => {
+    stop();
+    const index = +rail.value;
+    indicate(index);
+    center(false, index);
+  };
+  rail.onchange = () => choose(+rail.value);
+  rail.onpointercancel = () => {
+    rail.value = current;
+    indicate(current);
+    center();
+  };
   $('#prev').onclick = () => choose(current - 1);
   $('#next').onclick = () => choose(current + 1);
   picker.onchange = showReference;

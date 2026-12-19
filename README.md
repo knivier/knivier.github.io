@@ -64,3 +64,9 @@ For a release, change `version` in the site config and check the capability desc
 
 
 On [the roadmap](popcorn-roadmap.html), choose **Track locally** to check off tasks. These edits stay in the browser. To publish, export the checklist, use it to replace `src/assets/data/popcorn-roadmap.js`, update the month in `updated`, and commit the changes. Keep each task ID stable and unique. The first stage with unfinished tasks is marked in progress.
+
+## Site Recall
+
+[Site Recall](recall.html) archives the portfolio, Popcorn and Activerse landing pages. Use [Popcorn Recall](recall.html#popcorn) or [Activerse Recall](recall.html#activerse) to open a project directly. To add a design, run **git log --follow --oneline -- index.html** with the relevant filename and add a chronological entry to the corresponding list in **EDITIONS** in [tools/build_recall.py](tools/build_recall.py). Use **native** for the current layout. Review the archived text and assets for private details before publishing.
+
+Run **python3 tools/build_recall.py** from a full clone and commit the updated script and **src/assets/data/recall.js**. The archive embeds each unique image once so previews work offline. The static site needs no GitHub token or build step. Each version opens in a sandbox with scripts disabled. The earliest menus are stacked below the header, and [local CSS](tools/recall-utilities.css) approximates historical CDN styles.

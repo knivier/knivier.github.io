@@ -112,6 +112,7 @@ h3 {letter-spacing:-.04em;font-size:27px}
 .project h3 {margin:19px 0 6px}
 .project h3:after,.row h3 a:after {content:" ↗";font-weight:400;font-size:.86em}
 .project h3:after {float:right}
+.source-status {display:inline-block;vertical-align:middle;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:#d4d3df;background:#ffffff08;font:500 12px/1.25 system-ui,sans-serif;letter-spacing:normal;white-space:nowrap}
 details {margin-top:38px;border-block:1px solid var(--line)}
 summary {padding:22px 0;list-style:none;font-size:19px;font-weight:500}
 summary::-webkit-details-marker {display:none}

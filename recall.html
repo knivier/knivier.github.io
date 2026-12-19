@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Recall | Knivier</title>
+  <link rel="canonical" href="https://knivier.com/recall.html">
+  <meta name="description" content="Rewind the Knivier portfolio, Popcorn and Activerse websites. Explore their original designs and compare past homepages side by side.">
+  <link rel="icon" href="src/images/knivier-icon.png">
+  <link rel="stylesheet" href="src/assets/css/recall.css">
+  <script defer src="src/assets/data/recall.js?v=2"></script>
+  <script defer src="src/assets/js/recall.js?v=2"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Knivier<span>.</span></a>
+    <h1>Site Recall</h1>
+    <nav class="sites" aria-label="Choose a website to rewind">
+      <a href="#portfolio" data-site="portfolio"><img src="src/images/knivier-icon.png" alt="">Portfolio</a>
+      <a href="#popcorn" data-site="popcorn"><img src="src/images/popcorn.svg" alt="">Popcorn</a>
+      <a href="#activerse" data-site="activerse"><img src="src/images/activerse-logo.png" alt="">Activerse</a>
+    </nav>
+    <a class="back" href="index.html">Live site ↗</a>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to browse the archived homepages.</noscript>
+    <section aria-label="Homepage history" class="history">
+      <div id="strip"><div id="film"></div></div>
+      <div id="rail">
+        <input type="range" min="0" step="1" aria-label="Scrub through homepage versions">
+      </div>
+    </section>
+    <div class="toolbar">
+      <div class="transport">
+        <button id="prev" aria-label="Previous homepage" title="Previous (Left arrow)">
+          <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button id="play" title="Play history" aria-label="Play history">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 3v18l15-9z"/></svg>
+          <svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></svg>
+        </button>
+        <button id="next" aria-label="Next homepage" title="Next (Right arrow)">
+          <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="selection" aria-live="polite" aria-atomic="true">
+        <time></time>
+        <h2></h2>
+      </div>
+      <div class="actions">
+        <button id="compare" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
+          Compare
+        </button>
+        <button id="mobile" aria-label="Phone preview" aria-pressed="false" title="Phone preview">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        </button>
+        <button id="expand" aria-label="Expand preview" title="Expand preview">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="pane" id="reference" hidden>
+        <select aria-label="Compare with an earlier or later homepage"></select>
+        <div class="screen"></div>
+      </div>
+      <div class="pane" id="selected">
+        <div id="current-label" hidden></div>
+        <div class="screen"></div>
+      </div>
+    </div>
+    <div class="caption">
+      <p id="story"></p>
+      <a id="source" target="_blank" rel="noopener"></a>
+    </div>
+    <footer>Rebuilt from Git history. Scroll inside each homepage to explore. Links, scripts and external resources are disabled. Early portfolio templates by <a href="https://html5up.net/dimension">HTML5 UP</a>.</footer>
+  </main>
+</body>
+</html>

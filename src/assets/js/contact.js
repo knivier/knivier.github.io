@@ -1,6 +1,6 @@
 // Keep addresses out of the initial markup. This deters basic harvesters only.
 (() => {
-  const inboxes = ['enquiry', 'help', 'bugs', 'legal'];
+  const inboxes = { 0: 'enquiry', 2: 'bugs', 3: 'legal' };
   for (const link of document.querySelectorAll('[data-inbox]')) {
     link.addEventListener('click', event => {
       event.preventDefault();

@@ -74,6 +74,7 @@ aside {position:sticky;top:18px}
 .entry h2 {margin:12px 0 6px;font-size:clamp(32px,3.35vw,48px);overflow-wrap:anywhere}
 .category {color:#b6a4fa}
 .entry p {margin-top:18px;max-width:52ch;line-height:1.65}
+.entry > a:has(+ a) {margin-right:18px}
 .entry > a,.other a {display:inline-flex;align-items:center;min-height:44px;font-weight:500;margin-top:6px}
 .interlude {margin:-20px 0 64px 83px;padding-left:18px;border-left:2px solid #ad98fa;color:#ddd7ef;font-style:italic}
 .other {flex-wrap:wrap;gap:0 28px;padding-bottom:24px}

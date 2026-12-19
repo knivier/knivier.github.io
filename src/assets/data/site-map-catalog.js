@@ -20,6 +20,11 @@ window.SITE_MAP = {
     entries: [
         // Home
         {
+            title: "Site Recall", href: "recall.html", category: "home",
+            description: "Rewind and compare past versions of the portfolio, Popcorn and Activerse websites.",
+            tags: ["history", "archive", "redesigns", "snapshots"]
+        },
+        {
             title: "Home",
             href: "index.html",
             description: "Primary Projects, experience, project archive, about, and contact.",
@@ -90,7 +95,7 @@ window.SITE_MAP = {
             tags: ["contact", "email", "bugs", "help", "enquiry", "legal"]
         },
 
-        { title: "Kailos", href: "https://getkailos.com/", category: "kailos", description: "A student planner built around the time each task takes." },
+        { title: "Kailos", href: "https://getkailos.com/", category: "kailos", description: "A closed-source student planner built around the time each task takes." },
         { title: "Download Kailos", href: "https://getkailos.com/#download", category: "kailos", description: "Choose your device and get the app." },
         { title: "Features", href: "https://getkailos.com/#features", category: "kailos", description: "An overview of the planning tools." },
         { title: "Calendar", href: "https://getkailos.com/#calendar", category: "kailos", description: "See how tasks fit into a day." },
@@ -108,7 +113,7 @@ window.SITE_MAP = {
         { title: "Terms of service", href: "https://getkailos.com/terms.html", category: "kailos", description: "Terms for using Kailos." },
         { title: "Apple App Store", href: "https://apps.apple.com/us/app/kailos/id6828101731", category: "kailos", description: "Kailos for iPhone." },
         { title: "Microsoft Store", href: "https://apps.microsoft.com/store/detail/9P3S0FR7DPVJ?cid=DevShareMCLPCS", category: "kailos", description: "Kailos for Windows." },
-        { title: "Kezar", href: "kezar.html", category: "kezar", description: "An adaptive keyboard for iPhone." },
+        { title: "Kezar", href: "kezar.html", category: "kezar", description: "A closed-source adaptive keyboard for iPhone." },
         { title: "Keyboard features", href: "kezar.html#features", category: "kezar", description: "Explore typing and personalization." },
         { title: "Get support", href: "kezar.html#support", category: "kezar", description: "Ask a question or report a bug." },
         { title: "Privacy policy", href: "kezar-privacy.html", category: "kezar", description: "How Kezar handles your data." },
@@ -125,8 +130,8 @@ window.SITE_MAP = {
         { title: "Activerse Origin", href: "activerse.html#origin", category: "activerse", description: "2D game development in Java." },
         { title: "Activerse Frontier", href: "activerse.html#frontier", category: "activerse", description: "3D framework built with Rust." },
         { title: "Origin releases", href: "https://github.com/knivier/Activerse/releases", category: "activerse", description: "Downloads and version history." },
-        { title: "Kezar", href: "timeline.html#kezar", category: "timeline", description: "2026 · iOS · Machine learning" },
-        { title: "Kailos", href: "timeline.html#kailos", category: "timeline", description: "2026 · Product development" },
+        { title: "Kezar", href: "timeline.html#kezar", category: "timeline", description: "2026 · iOS · Machine learning · Closed source" },
+        { title: "Kailos", href: "timeline.html#kailos", category: "timeline", description: "2026 · Product development · Closed source" },
         { title: "Activerse Frontier", href: "timeline.html#frontier", category: "timeline", description: "2026 · Rust · 3D engine" },
         { title: "Kinera", href: "timeline.html#kinera", category: "timeline", description: "2026 · SpartaHack 11 · Computer vision" },
         { title: "SkyCell", href: "timeline.html#skycell", category: "timeline", description: "2025 · Apex Hackathon · Radio hardware" },

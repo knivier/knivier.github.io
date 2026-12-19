@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -275 800 550">
+  <defs>
+    <linearGradient id="lid" x2="1" y2="1">
+      <stop stop-color="#5f5778"/><stop offset=".35" stop-color="#302c43"/>
+      <stop offset=".76" stop-color="#1d1c29"/><stop offset="1" stop-color="#494456"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".45">
+      <stop stop-color="#a194ff"/><stop offset=".54" stop-color="#ffe0d5"/><stop offset="1" stop-color="#ff8056"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#ff7045" stop-opacity=".55"/><stop offset=".52" stop-color="#ab6fff" stop-opacity=".19"/><stop offset="1" stop-color="#695af0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle r="1.6" cx="12" cy="12" fill="#c5baff" opacity=".33"/>
+    </pattern>
+    <pattern id="pins" width="15" height="30" patternUnits="userSpaceOnUse">
+      <rect width="8" x="3.5" height="29" rx="2" fill="url(#rim)"/>
+    </pattern>
+    <g id="side" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2">
+      <g opacity=".56">
+        <path d="M150 -97.5H191L308 -214.5H520 M150 -82.5H197L307 -192.5H377 M150 -67.5H204L280 -143.5H350L430 -223.5H590"/>
+        <path d="M150 -37.5H227L276 -86.5H315 M150 -22.5H238L275 -59.5H370L470 -159.5H580 M150 -7.5H312L357 -52.5"/>
+        <path d="M150 7.5H263L284 28.5H364 M150 22.5H246L277 53.5H397L488 -37.5H570"/>
+        <path d="M150 52.5H223L275 104.5H385L436 155.5 M150 67.5H214L276 129.5H332 M150 82.5H201L289 170.5H550 M150 97.5H194L289 192.5H400"/>
+        <g fill="#1c192c" stroke-width="3">
+          <circle cx="377" cy="-192.5" r="5"/><circle cx="315" cy="-86.5" r="6"/>
+          <circle cx="357" cy="-52.5" r="4"/><circle cx="364" cy="28.5" r="6"/><circle cx="332" cy="129.5" r="5"/>
+        </g>
+      </g>
+      <path id="bus" d="M150 -52.5H212L279 -119.5H365L460 -214.5H540 M150 37.5H233L273 77.5H510"/>
+      <use href="#bus" class="pulse" stroke="#fff6da" stroke-width="4"/>
+      <rect x="-105" y="122" width="210" height="29" fill="url(#pins)" stroke="none"/>
+      <g fill="#141321" stroke-width="1.5">
+        <rect x="202" y="-153" width="28" height="14" rx="3"/>
+        <rect x="202" y="-176" width="28" height="14" rx="3"/>
+        <path d="M208 -176V-162M224 -176V-162M208 -153V-139M224 -153V-139"/>
+      </g>
+    </g>
+    <rect id="base" x="-126" y="-126" width="252" height="252" rx="16"/>
+    <rect id="die" x="-112" y="-112" width="224" height="224" rx="12"/>
+  </defs>
+  <style>
+    .pulse {stroke-dasharray:22 460;stroke-linecap:round}
+    @media (prefers-reduced-motion:no-preference) {
+      .pulse {animation:send 4s linear infinite}
+      @keyframes send {to {stroke-dashoffset:-482}}
+    }
+  </style>
+  <ellipse rx="380" ry="246" fill="url(#aura)"/>
+  <g transform="translate(0 32) scale(1 .68) rotate(35)">
+    <rect x="-600" y="-600" width="1200" height="1200" fill="url(#grid)"/>
+    <use href="#side" color="#fc875c"/>
+    <use href="#side" transform="rotate(90)" color="#b8a1ff"/>
+    <use href="#side" transform="rotate(180)" color="#9484ff"/>
+    <use href="#side" transform="rotate(270)" color="#ffad80"/>
+    <use href="#base" fill="#12111e" stroke="#8f83c7" stroke-width="2"/>
+  </g>
+  <g transform="translate(0 22) scale(1 .68) rotate(35)">
+    <use href="#base" fill="#242236" stroke="url(#rim)" stroke-width="3"/>
+    <use href="#die" fill="#171425" stroke="url(#rim)" stroke-width="5"/>
+  </g>
+  <!-- Vertical faces connect the substrate to the raised processor lid. -->
+  <path d="M-151 40V-4L27 77V128Z" fill="#28243d"/>
+  <path d="M27 128V77L151 -42V5Z" fill="#151521"/>
+  <g transform="translate(0 -20) scale(1 .68) rotate(35)">
+    <use href="#die" fill="url(#lid)" stroke="url(#rim)" stroke-width="3"/>
+    <rect x="-100" y="-100" width="200" height="200" rx="6" fill="none" stroke="#ffffff38"/>
+    <circle cx="-83" cy="-82" r="5" fill="#ff976b"/>
+    <text x="-82" y="-21" fill="#faf7f4" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="46" letter-spacing="-2">Knivier<tspan fill="#ff8056">.</tspan></text>
+    <path d="M-80 -1H80" stroke="#fff5"/>
+    <g font-family="Menlo,monospace" font-size="20">
+      <text x="-82" y="34" fill="#ffaf88">&gt; Popcorn_</text>
+      <text x="-82" y="66" fill="#ccc4ea" font-size="15" letter-spacing="2">x86_64</text>
+    </g>
+  </g>
+</svg>

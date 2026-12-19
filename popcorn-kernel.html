@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-    <meta content="Popcorn v0.7 operation map: UEFI + GRUB boot, Rust drivers, VMM/PMM, shell, syscalls." name="description">
-    <meta content="Popcorn - Operation map" property="og:title">
+    <meta content="Explore the steps Popcorn takes to start a computer and respond to hardware." name="description">
+    <meta content="Popcorn - Kernel map" property="og:title">
     <meta content="How Popcorn boots and runs in the current tree." property="og:description">
     <meta content="website" property="og:type">
-    <title>Popcorn - Operation map</title>
+    <title>Popcorn - Kernel map</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="src/images/popcorn-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="src/assets/css/popcorn-kernel.css" rel="stylesheet">
     <script defer src="src/assets/data/popcorn-site-config.js"></script>
@@ -16,96 +17,38 @@
 <body class="kernel-map-page">
 <header class="site-shell" data-popcorn-page="kernel" id="site-shell" role="banner">
     <div class="site-shell__inner">
-        <nav class="site-breadcrumb"></nav>
-        <nav class="site-nav-pills"></nav>
+        <a class="pop-home" href="popcorn.html"><img src="src/images/popcorn.svg" alt="" width="36" height="36">Popcorn</a>
+        <nav aria-label="Popcorn"><a href="index.html">Portfolio</a></nav>
     </div>
 </header>
 
 <main class="kernel-main">
     <section class="kernel-hero">
-        <h1>Operation map</h1>
-        <p class="lead">How Popcorn boots and runs in the v0.7 tree. UEFI (<code class="font-mono">BOOTX64.EFI</code>) or GRUB Multiboot2 loads the kernel, asm enters long mode, <code class="font-mono">kmain</code> / <code class="font-mono">init</code> bring up memory and Rust drivers, then the shell runs over the display and keyboard drives.</p>
-        <div class="spec-chips" aria-label="Constraints">
-            <span class="spec-chip">UEFI + GRUB</span>
-            <span class="spec-chip">ELF64 @ 0x100000</span>
-            <span class="spec-chip">C core · Rust drivers</span>
-            <span class="spec-chip">PMM ≤16 GiB · VMM 4-level</span>
-            <span class="spec-chip">/dev + catalog</span>
-            <span class="spec-chip">CI test-uefi</span>
+        <h1>Kernel map</h1>
+        <p class="lead">Choose a path, then follow each step to see what Popcorn does.</p>
+    </section>
+    <section class="diagram" aria-label="Interactive kernel map" hidden>
+        <div class="paths" role="group" aria-label="Choose a path"></div>
+        <div class="canvas">
+            <h2 id="flow-heading"></h2>
+            <ol id="steps" aria-labelledby="flow-heading"></ol>
+        </div>
+        <div class="inspector">
+            <div aria-live="polite" aria-atomic="true">
+                <h3 id="step-name"></h3>
+                <p id="step-description"></p>
+            </div>
+            <div class="controls">
+                <button type="button" id="previous">← Back</button>
+                <button type="button" id="next">Next →</button>
+            </div>
+            <details id="technical"><summary>Technical details</summary><p></p></details>
         </div>
     </section>
-
-    <section aria-labelledby="viz-heading" class="viz-section">
-        <h2 class="sr-only" id="viz-heading">Interactive hierarchy</h2>
-        <div class="viz-grid">
-            <div class="glass-panel">
-                <div class="panel-header">
-                    <h2>Hierarchical map</h2>
-                    <p class="panel-sub">Expand branches (▸). Each node updates the inspector.</p>
-                </div>
-                <div class="tree-root" id="tree-root"></div>
-            </div>
-            <div class="glass-panel detail-panel" id="detail-panel">
-                <div class="detail-panel__head">
-                    <div class="detail-panel__title" id="detail-title">Popcorn</div>
-                </div>
-                <div class="detail-panel__body" id="detail-body">
-                    <p class="detail-panel__p">Loading…</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="diagrams-section" aria-labelledby="flow-heading">
-        <h2 id="flow-heading">Flow diagrams</h2>
-
-        <div class="diagram-card">
-            <h3>Interrupt delivery</h3>
-            <div class="mermaid-wrap">
-<pre class="mermaid">flowchart TD
-  PIT[PIT IRQ0] --> PIC1[PIC master]
-  KB[Keyboard IRQ1] --> PIC1
-  PIC1 --> CPU[CPU interrupt]
-  CPU --> IDT[IDT / irq table]
-  IDT --> T0[timer path]
-  IDT --> K0[kbd trampoline]
-  IDT --> S0[syscall int 0x80]
-  T0 --> T1[timer_interrupt_handler]
-  T1 --> TH[scheduler_tick]
-  K0 --> K1[Rust /dev/kbd]
-  K1 --> SH2[shell / Dolphin]
-  S0 --> SD[syscall_dispatch]</pre>
-            </div>
-        </div>
-
-        <div class="diagram-card">
-            <h3>Lifecycle: host to shell</h3>
-            <div class="mermaid-wrap">
-<pre class="mermaid">flowchart TB
-  subgraph Host["Host"]
-    BUILD["core.sh / popcorn_build"] --> ART[ELF + ISO/img]
-    ART --> QEMU[QEMU UEFI or GRUB]
-  end
-  subgraph Guest["Guest"]
-    QEMU --> BOOT["UEFI BOOTX64 or GRUB"]
-    BOOT --> ENTRY["kernel.asm start"]
-    ENTRY --> KM[kmain / init]
-    KM --> MEM[memory_init PMM+VMM]
-    KM --> RUST[rust_init + drives]
-    KM --> IDT[idt + PIC]
-    KM --> SHELL[shell loop]
-    RUST --> SCR[tty0 / fb0]
-    RUST --> KBD[/dev/kbd]
-    SHELL --> SCR
-    SHELL --> KBD
-  end
-  Host --> Guest</pre>
-            </div>
-        </div>
-    </section>
+    <noscript>From host to shell, the build tools create a disk image, QEMU starts a virtual computer, and the loader starts Popcorn. Popcorn prepares memory and devices before showing the command prompt.</noscript>
 
     <section class="doc-section" aria-labelledby="reference-heading">
-        <h2 id="reference-heading">Reference</h2>
+        <h2 id="reference-heading">Technical reference</h2>
 
         <details class="doc-block">
             <summary>Layout</summary>
@@ -139,15 +82,15 @@ start (kernel.asm)
         </details>
 
         <details class="doc-block">
-            <summary>Init order</summary>
+            <summary>Startup order</summary>
             <div class="doc-block__body">
                 <pre>init / kmain bring-up (typical)
   multiboot / UEFI tags
-  memory_init (PMM + VMM)
   idt + PIC
-  rust_init → driver registry + screen/kbd/…
+  memory_init (PMM + VMM)
   timer + scheduler
-  pops register
+  system calls + modules
+  rust_init → driver registry + screen + keyboard
   console handoff → shell</pre>
                 <p>Display drawing is Rust (<code>tty0</code>/<code>fb0</code>). Console UX stays in C as a client.</p>
             </div>
@@ -165,7 +108,7 @@ getcwd / chdir (where wired)</pre>
         </details>
 
         <details class="doc-block">
-            <summary>Reading map</summary>
+            <summary>Where to find the code</summary>
             <div class="doc-block__body">
                 <table class="reading-table">
                     <thead>
@@ -215,7 +158,7 @@ getcwd / chdir (where wired)</pre>
         <details class="doc-block">
             <summary>Caveats</summary>
             <div class="doc-block__body">
-                <p>v0.7 is pre-1.0. User processes and full isolation are not done.</p>
+                <p>Popcorn still lacks full isolation between programs.</p>
                 <p>Internal disks stay locked until an explicit install unlock.</p>
                 <p>Scheduler still uses bootstrap guards around early PIT ticks.</p>
             </div>
@@ -224,10 +167,10 @@ getcwd / chdir (where wired)</pre>
 </main>
 
 <footer class="footer-popcorn">
-    <p>&copy; 2026 Knivier. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a>. Map tracks the v0.7 tree. · <a href="tos-ssp.html">SSP</a></p>
+    <p>&copy; 2026 Knivier. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a>. · <a href="tos-ssp.html">SSP</a></p>
 </footer>
 
-<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script defer src="src/assets/data/popcorn-map.js"></script>
 <script defer src="src/assets/js/popcorn-kernel.js"></script>
 </body>
 </html>

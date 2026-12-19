@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-    <meta content="Popcorn v0.6 source catalog: every file under src/core and src/pops - roles, links, and a live dependency graph. Data-driven for easy updates." name="description">
+    <meta content="Explore an earlier version of Popcorn file by file and see how its parts connect." name="description">
     <meta content="Popcorn - Source catalog" property="og:title">
     <meta content="IDE-style explorer + connection graph for kernel.c, init.c, pops, and asm entry." property="og:description">
     <meta content="website" property="og:type">
-    <title>Popcorn - Source catalog (v0.6)</title>
+    <title>Popcorn - Source catalog</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="src/images/popcorn-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="src/assets/css/popcorn-source.css" rel="stylesheet">
     <script defer src="src/assets/data/popcorn-site-config.js"></script>
@@ -16,18 +17,16 @@
 <body class="source-catalog-page">
 <header class="site-shell" data-popcorn-page="source" id="site-shell" role="banner">
     <div class="site-shell__inner">
-        <nav class="site-breadcrumb"></nav>
-        <nav class="site-nav-pills"></nav>
+        <a class="pop-home" href="popcorn.html"><img src="src/images/popcorn.svg" alt="" width="36" height="36">Popcorn</a>
+        <nav aria-label="Popcorn"><a href="index.html">Portfolio</a></nav>
     </div>
 </header>
 
 <main class="source-main">
     <header class="source-hero">
-        <h1>Kernel source catalog</h1>
-        <p class="sub">Every C and assembly unit under <code class="font-mono">src/core</code> and <code class="font-mono">src/pops</code> (23 files for v0.6, including <code class="font-mono">vmm.c</code>). Pick a file on the left-like an IDE sidebar-to read what it does; the graph highlights how it connects to neighbors. Headers under <code class="font-mono">src/includes/</code> (e.g. <code class="font-mono">keyboard_queue.h</code>, <code class="font-mono">vmm.h</code>) are described inline where relevant.</p>
-        <p class="sub">This page tracks the <strong>0.6</strong> tree (VMM, PMM rewrite, IRQ keyboard queue, scheduler guardrails). As Popcorn grows, edit <code class="font-mono">popcorn-source-catalog.js</code> to stay aligned.</p>
-        <span class="version-tag" id="catalog-version-tag">v0.6</span>
-        <!-- <p class="sub source-hero-note">To update this page when the tree changes, edit only <code class="font-mono">src/assets/data/popcorn-source-catalog.js</code> (file entries + <code class="font-mono">links</code>); layout and UI stay the same.</p> -->
+        <h1>Explore the code</h1>
+        <p class="sub">This is an earlier version of Popcorn. Choose a file to see its job and the files it connects to. <a data-external="repo">See the latest code on GitHub ↗</a></p>
+        <span class="version-tag" id="catalog-version-tag"></span>
     </header>
 
     <div class="source-workspace">
@@ -61,8 +60,8 @@
     </div>
 
     <div class="rel-box">
-        <h3>core/ vs pops/</h3>
-        <p><strong>core/</strong> is the kernel proper: entry, paging (<code class="font-mono">vmm.c</code>), physical frames (<code class="font-mono">memory.c</code>), context switch, devices, time, tasks, syscalls, boot UX, VGA, bootloader info, pop registry, and helpers. <strong>pops/</strong> are feature modules in the same binary: they register through <code class="font-mono">register_pop_module</code> and expose HUD hooks and larger APIs that <code class="font-mono">kernel.c</code> reaches from the shell and the IRQ key queue.</p>
+        <h3>How the files are grouped</h3>
+        <p><strong>core/</strong> starts the computer and manages memory and devices. <strong>pops/</strong> contains tools you can use from the command prompt.</p>
     </div>
 
     <section class="source-index" aria-labelledby="idx-heading">
@@ -80,7 +79,7 @@
 </main>
 
 <footer class="footer-popcorn">
-    <p>Catalog data is versioned in-repo. For boot order and runtime flow, see <a data-popcorn-page-href="kernel" href="popcorn-kernel.html">Operation map</a>. &copy; 2026 Knivier. · <a href="tos-ssp.html">SSP</a></p>
+    <p>See how Popcorn starts in the <a data-popcorn-page-href="kernel" href="popcorn-kernel.html">kernel map</a>. &copy; 2026 Knivier. · <a href="tos-ssp.html">SSP</a></p>
 </footer>
 
 <script src="src/assets/data/popcorn-source-catalog.js"></script>
@@ -89,7 +88,7 @@
         var c = window.POPCORN_SOURCE_CATALOG;
         if (c && c.meta && c.meta.version) {
             var el = document.getElementById("catalog-version-tag");
-            if (el) el.textContent = "v" + c.meta.version + " · " + (c.files ? c.files.length : 0) + " files";
+            if (el) el.textContent = "Snapshot · v" + c.meta.version + " · " + (c.files ? c.files.length : 0) + " files";
         }
     })();
 </script>

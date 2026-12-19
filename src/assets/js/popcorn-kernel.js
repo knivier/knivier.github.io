@@ -1,257 +1,62 @@
-/**
- * Popcorn operation map: interactive tree + detail panel (v0.7).
- */
-(function () {
-    const KERNEL_TREE = {
-        id: "root",
-        label: "Popcorn v0.7 · operation map",
-        detail:
-            "UEFI-first exo/mono hybrid. Firmware or GRUB loads the kernel ELF, asm enters long mode, init brings up memory + Rust drivers, then the shell runs.\n\nSelect a node for notes.",
-        children: [
-            {
-                id: "repo-roles",
-                label: "0 · Layout",
-                detail:
-                    "Popcorn/\n├── scripts/           # core.sh, popcorn_build/, QEMU\n├── src/\n│   ├── link.ld\n│   ├── core/          # C + asm\n│   ├── rust/          # popcorn_kernel crate\n│   ├── uefi/          # BOOTX64.EFI\n│   ├── pops/          # Dolphin (C)\n│   └── includes/\n└── target/            # outputs\n\nGuest runs the linked ELF (+ UEFI loader). Scripts stay on the host.",
-            },
-            {
-                id: "boot",
-                label: "1 · Boot",
-                detail:
-                    "UEFI path (primary):\n  BOOTX64.EFI → handoff tags → kernel entry\n\nGRUB path:\n  Multiboot2 ISO → ELF @ 0x100000 → start\n\nkernel.asm start:\n  save handoff → paging / long mode → kmain\n\nCI: test-uefi smokes both paths.",
-                children: [
-                    {
-                        id: "uefi-loader",
-                        label: "1.1 · UEFI loader",
-                        detail:
-                            "src/uefi/bootx64.c builds BOOTX64.EFI.\nGOP framebuffer when present.\nFirmware keyboard fallback until /dev/kbd is live.",
-                    },
-                    {
-                        id: "mb2-header",
-                        label: "1.2 · Multiboot2",
-                        detail:
-                            "GRUB loads the Multiboot2 ELF.\nTags feed memory map + boot info into multiboot2.c / init.",
-                    },
-                ],
-            },
-            {
-                id: "runtime",
-                label: "2 · Ring-0 runtime",
-                detail:
-                    "┌──────────────────────────────────────────┐\n│ Popcorn ring 0                            │\n├──────────────────────────────────────────┤\n│ Console UX (C) → Rust tty0 / fb0          │\n│ PMM ≤16 GiB · VMM 4-level · PML4/CR3      │\n│ IRQ table · PIT · /dev/kbd                │\n│ Rust driver registry + catalog            │\n│ Syscalls → device bridge                  │\n│ Shell + pops                              │\n└──────────────────────────────────────────┘",
-                children: [
-                    {
-                        id: "console",
-                        label: "Console / screen",
-                        detail:
-                            "core/console.c keeps scrollback, history, status bar.\nRust backends/screen + vga/fb own drawing (tty0 / fb0).",
-                    },
-                    {
-                        id: "vmm",
-                        label: "Virtual memory",
-                        detail:
-                            "core/vmm.c: 4-level map, direct map, process PML4 clones, CR3 on switch.\nPDE splitter can overlay 4K on large pages.",
-                    },
-                    {
-                        id: "pmm",
-                        label: "Physical memory",
-                        detail:
-                            "core/memory.c: bitmap PMM from UEFI/Multiboot mmap, track up to 16 GiB.\nkmalloc pools for kernel structures; Rust alloc shim uses kmalloc.",
-                    },
-                    {
-                        id: "irq",
-                        label: "Interrupts",
-                        detail:
-                            "IDT + PIC. Central irq_register table (C + Rust claims).\nExceptions dump on serial. IRQ0 timer, IRQ1 → kbd drive.",
-                    },
-                    {
-                        id: "timer",
-                        label: "Timer",
-                        detail:
-                            "core/timer.c owns PIT IRQ for now.\nRust clock drive exposes uptime/info. Tick handler → scheduler_tick.",
-                    },
-                    {
-                        id: "sched",
-                        label: "Scheduler",
-                        detail:
-                            "Preemption with bootstrap guards, wait queues, sleep/yield.\nStatic task pool; private PML4 for non-idle tasks.",
-                    },
-                    {
-                        id: "drivers",
-                        label: "Rust driver network",
-                        detail:
-                            "rust/popcorn_kernel: registry, PCI walk, char/block/fb classes.\nBuiltins: null, zero, ttyS0, tty0, fb0, kbd, clock, mem, cpu.\nBlock: ram0, virtio, NVMe, USB MSC (write-gated disk picker).",
-                    },
-                    {
-                        id: "syscall",
-                        label: "Syscalls",
-                        detail:
-                            "int 0x80 → syscall_dispatch.\nopen/read/write/ioctl hit devices.\ngettime, sleep, yield wired. Ring-3 ABI still ahead.",
-                    },
-                    {
-                        id: "shell",
-                        label: "Shell",
-                        detail:
-                            "core/shell.c: line editing, builtins, drive/dev/disk/catalog.\nKeys from /dev/kbd. HLT when idle.",
-                    },
-                    {
-                        id: "pops-reg",
-                        label: "Pops",
-                        detail:
-                            "Rust: shimjapii, spinner, uptime, sysinfo, cpu, memory.\nC: Dolphin editor.\nShared PopModule ABI; save/restore console cursor.",
-                    },
-                ],
-            },
-            {
-                id: "kmain",
-                label: "3 · kmain / init",
-                detail:
-                    "kmain is thin.\ninit brings up memory, IDT, rust_init (drives + pops), timer/scheduler, then console handoff into the shell loop.",
-            },
-            {
-                id: "catalog",
-                label: "4 · Catalog",
-                detail:
-                    "In-kernel registry DB (catalog.rs):\ndrives, /dev nodes, pops, IRQs, syscalls.\nShell: catalog",
-            },
-            {
-                id: "host-build",
-                label: "5 · Host → QEMU",
-                detail:
-                    "./scripts/core.sh build | test-uefi | …\npopcorn_build Python package for toolchain/ISO/img.\nQEMU: UEFI img (OVMF) and/or GRUB ISO.",
-            },
-            {
-                id: "reading",
-                label: "6 · Reading map",
-                detail:
-                    "Entry → core/kernel.asm, link.ld\nUEFI → uefi/bootx64.c\nInit/shell → core/init.c, shell.c, kernel.c\nMemory → memory.c, vmm.c\nIRQ/time/sched → idt.c, irq.c, timer.c, scheduler.c\nSyscalls → syscall.c\nDrivers/pops → rust/popcorn_kernel/src/\nBuild → scripts/core.sh",
-            },
-            {
-                id: "caveats",
-                label: "7 · Caveats",
-                detail:
-                    "Pre-1.0: soak on your host.\nNo full userspace yet.\nInternal disks locked until install … YES.\nEarly PIT ticks gated by bootstrap helpers.",
-            },
-        ],
+(() => {
+    const routes = window.POPCORN_MAP;
+    const icons = {
+        build: 'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10',
+        pc: 'M2 4h20v13H2z M12 17v4 M7 21h10',
+        load: 'M12 2v13m-5-5 5 5 5-5 M4 15v6h16v-6',
+        chip: 'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+        terminal: 'M2 4h20v16H2z M6 9l3 3-3 3m6 0h5',
+        keys: 'M2 5h20v14H2z M6 9h1m4 0h1m4 0h1M6 12h1m4 0h1m4 0h1M8 15h8',
+        queue: 'M3 4h18v5H3z M3 15h18v5H3z M7 6.5h1M7 17.5h1',
+        clock: 'M12 2a10 10 0 1 1-.01 0 M12 6v6l4 2'
     };
+    const map = document.querySelector('.diagram');
+    const paths = map.querySelector('.paths');
+    const steps = map.querySelector('#steps');
+    const previous = map.querySelector('#previous');
+    const next = map.querySelector('#next');
+    let route, index;
 
-    const treeRoot = document.getElementById("tree-root");
-    const detailTitle = document.getElementById("detail-title");
-    const detailBody = document.getElementById("detail-body");
-
-    let selectedLi = null;
-
-    function renderDetail(node) {
-        detailTitle.textContent = node.label;
-        detailBody.innerHTML = "";
-        const pre = document.createElement("pre");
-        pre.className = "detail-panel__pre";
-        pre.textContent = node.detail || "";
-        detailBody.appendChild(pre);
-    }
-
-    function clearSelection() {
-        if (selectedLi) selectedLi.classList.remove("is-selected");
-        selectedLi = null;
-    }
-
-    function buildNode(node) {
-        const li = document.createElement("li");
-        li.className = "tree-node";
-        if (!node.children || node.children.length === 0) {
-            li.classList.add("is-leaf");
-        }
-
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "tree-node__row";
-
-        const chevron = document.createElement("span");
-        chevron.className = "chevron";
-        chevron.setAttribute("aria-hidden", "true");
-        chevron.textContent = node.children && node.children.length ? "▸" : "·";
-
-        const label = document.createElement("span");
-        label.className = "tree-node__label";
-        label.textContent = node.label;
-
-        row.appendChild(chevron);
-        row.appendChild(label);
-
-        row.addEventListener("click", function (e) {
-            e.stopPropagation();
-            clearSelection();
-            li.classList.add("is-selected");
-            selectedLi = li;
-            renderDetail(node);
-            if (node.children && node.children.length) {
-                li.classList.toggle("is-open");
-            }
+    function show(i) {
+        index = i;
+        const [, label, description, technical] = route.steps[i];
+        [...steps.children].forEach((li, n) => {
+            li.classList.toggle('passed', n < i);
+            li.firstElementChild.setAttribute('aria-current', n === i ? 'step' : 'false');
         });
-
-        li.appendChild(row);
-
-        if (node.children && node.children.length) {
-            const ul = document.createElement("ul");
-            ul.className = "tree-children";
-            node.children.forEach(function (child) {
-                ul.appendChild(buildNode(child));
-            });
-            li.appendChild(ul);
-        }
-
-        return li;
+        map.querySelector('#step-name').textContent = (i+1) + ' / ' + route.steps.length + ' · ' + label;
+        map.querySelector('#step-description').textContent = description;
+        map.querySelector('#technical p').textContent = technical;
+        previous.disabled = i === 0;
+        next.textContent = i === route.steps.length-1 ? 'Restart ↺' : 'Next →';
     }
 
-    function initTree() {
-        if (!treeRoot) return;
-        const ul = document.createElement("ul");
-        ul.className = "tree";
-        ul.appendChild(buildNode(KERNEL_TREE));
-        treeRoot.appendChild(ul);
-        renderDetail(KERNEL_TREE);
-        const first = treeRoot.querySelector(".tree-node");
-        if (first) {
-            first.classList.add("is-selected", "is-open");
-            selectedLi = first;
-        }
-    }
-
-    async function initMermaid() {
-        if (typeof mermaid === "undefined") return;
-        mermaid.initialize({
-            startOnLoad: false,
-            theme: "base",
-            securityLevel: "loose",
-            themeVariables: {
-                primaryColor: "#0f1a16",
-                primaryTextColor: "#00ff9d",
-                primaryBorderColor: "#00ff9d",
-                lineColor: "#5ee0ad",
-                secondaryColor: "#141414",
-                tertiaryColor: "#0a0a0a",
-                background: "#0a0a0a",
-                mainBkg: "#101010",
-                nodeBorder: "#00ff9d",
-                clusterBkg: "#151515",
-                titleColor: "#e8e8e8",
-                edgeLabelBackground: "#101010",
-                nodeTextColor: "#e0fff4",
-            },
-            flowchart: { curve: "basis", padding: 14, useMaxWidth: true },
+    function choose(selected) {
+        route = selected;
+        [...paths.children].forEach((button, i) => button.setAttribute('aria-pressed', routes[i] === route));
+        map.querySelector('#flow-heading').textContent = route.title;
+        steps.replaceChildren();
+        route.steps.forEach(([icon, label], n) => {
+            const li = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + icons[icon] + '"/></svg>';
+            button.append(label);
+            button.onclick = () => show(n);
+            li.append(button);
+            steps.append(li);
         });
-        try {
-            await mermaid.run({ querySelector: ".mermaid" });
-        } catch (e) {
-            console.error(e);
-        }
+        show(0);
     }
-
-    initTree();
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMermaid);
-    } else {
-        initMermaid();
-    }
-    window.addEventListener("load", initMermaid);
+    routes.forEach(route => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = route.name;
+        button.onclick = () => choose(route);
+        paths.append(button);
+    });
+    previous.onclick = () => show(Math.max(index-1, 0));
+    next.onclick = () => show((index+1) % route.steps.length);
+    choose(routes[0]);
+    map.hidden = false;
 })();

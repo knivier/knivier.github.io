@@ -1,299 +1,49 @@
-// Particle.js Configuration with error handling
-try {
-    particlesJS('particles-js', {
-        particles: {
-            number: { value: 120, density: { enable: true, value_area: 900 } },
-            color: { value: ['#6366F1', '#F59E0B', '#8B5CF6'] },
-            shape: { type: 'circle' },
-            opacity: { value: 0.6, random: true, anim: { enable: false } },
-            size: { value: 3, random: true, anim: { enable: false } },
-            line_linked: {
-                enable: true,
-                distance: 150,
-                color: '#6366F1',
-                opacity: 0.3,
-                width: 1
-            },
-            move: {
-                enable: true,
-                speed: 1.5,
-                direction: 'none',
-                random: true,
-                straight: false,
-                out_mode: 'out',
-                bounce: false
-            }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: {
-                onhover: { enable: false },
-                onclick: { enable: false },
-                resize: true
-            }
-        },
-        retina_detect: true
-    });
-} catch (error) {
-    console.warn('Particles.js failed to load:', error);
-    const particlesContainer = document.getElementById('particles-js');
-    if (particlesContainer) {
-        particlesContainer.style.display = 'none';
-    }
-}
-
-const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-
-        if (entry.target.querySelector('.counter')) {
-            animateCounters(entry.target);
-        }
-
-        if (entry.target.querySelector('.stagger-animation')) {
-            triggerStaggerAnimation(entry.target);
-        }
-    });
-}, observerOptions);
-
-function animateCounters(container) {
-    const counters = container.querySelectorAll('.counter');
-    counters.forEach(counter => {
-        if (counter.dataset.animated === 'true') return;
-
-        counter.dataset.animated = 'true';
-
-        const target = parseInt(counter.getAttribute('data-target'), 10);
-        const increment = target / 50;
-        let current = 0;
-
-        const updateCounter = () => {
-            if (current < target) {
-                current += increment;
-                counter.textContent = Math.ceil(current) + '+';
-                requestAnimationFrame(updateCounter);
-            } else {
-                counter.textContent = target + '+';
-            }
-        };
-
-        requestAnimationFrame(updateCounter);
-    });
-}
-
-function triggerStaggerAnimation(container) {
-    const elements = container.querySelectorAll('.stagger-animation > *');
-    elements.forEach((element, index) => {
-        setTimeout(() => {
-            element.style.opacity = '1';
-            element.style.transform = 'translateY(0)';
-        }, index * 100);
-    });
-}
-
-document.querySelectorAll('section').forEach(section => {
-    if (!section.classList.contains('fade-in-up')) {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'all 0.8s ease-out';
-    }
-    observer.observe(section);
+const filters = document.querySelector('.filters');
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (!selected) return;
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', button === selected);
+  }
+  for (const item of document.querySelectorAll('.project')) {
+    item.hidden = selected.textContent !== 'All' && !item.dataset.type.includes(selected.textContent);
+  }
 });
 
-document.querySelectorAll('.card-3d').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        card.style.transition = 'none';
-    });
+function showArchive() {
+  if (location.hash === '#timeline') document.querySelector('#timeline').open = true;
+}
+showArchive();
+window.addEventListener('hashchange', showArchive);
 
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = (y - centerY) / 15;
-        const rotateY = (centerX - x) / 15;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-
-        const intensity = Math.min(Math.abs(rotateX) + Math.abs(rotateY), 20) / 20;
-        card.style.boxShadow = `0 ${10 + intensity * 20}px ${30 + intensity * 20}px rgba(99, 102, 241, ${0.1 + intensity * 0.2})`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.transition = 'all 0.3s ease';
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
-        card.style.boxShadow = '';
-    });
-});
-
-function initTypingAnimation() {
-    const typingElement = document.querySelector('.typing-text');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!typingElement || window.innerWidth <= 768 || prefersReducedMotion) {
-        return;
+// Draw irregular elevation contours around two peaks.
+const terrain = document.querySelector('#terrain');
+for (const [x,y] of [[45,260],[550,40]]) {
+  for (let r=12; r<328; r+=10) {
+    const points = [];
+    for (let i=0; i<120; i++) {
+      const a = i*Math.PI/60;
+      const d = r*(1+.13*Math.cos(3*a+r/80)+.05*Math.sin(6*a)+.03*Math.cos(9*a+r/36));
+      points.push([x+d*Math.cos(a), y+d*Math.sin(a)-.4*d*Math.cos(a)]);
     }
-
-    const fullText = typingElement.textContent.trim() || 'Knivier';
-    const msPerChar = 97;
-
-    typingElement.textContent = '';
-    typingElement.classList.add('typing-animate');
-
-    let charIndex = 0;
-    let lastStep = performance.now();
-
-    function step(now) {
-        if (now - lastStep >= msPerChar && charIndex < fullText.length) {
-            typingElement.textContent += fullText[charIndex++];
-            lastStep = now;
-        }
-
-        if (charIndex < fullText.length) {
-            requestAnimationFrame(step);
-        }
-    }
-
-    requestAnimationFrame(step);
+    const line = document.createElementNS(terrain.namespaceURI,'polygon');
+    line.setAttribute('points', points.join(' '));
+    line.setAttribute('fill','none');
+    line.setAttribute('stroke','#ffffff50');
+    terrain.append(line);
+  }
 }
 
-function initDynamicIsland() {
-    const island = document.getElementById('dynamic-island');
-    if (!island) return;
-
-    const track = island.querySelector('.dynamic-island__track');
-    const indicator = island.querySelector('.dynamic-island__indicator');
-    const items = [...island.querySelectorAll('.dynamic-island__item')];
-    if (!track || !indicator || !items.length) return;
-
-    let activeItem = island.querySelector('.dynamic-island__item.is-active') || items[0];
-    let userNavLock = false;
-    let scrollSettleTimer = null;
-
-    function moveIndicator(item) {
-        if (!item) return;
-        indicator.style.width = `${item.offsetWidth}px`;
-        indicator.style.height = `${item.offsetHeight}px`;
-        indicator.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if (motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrive');
+      observer.unobserve(entry.target);
     }
-
-    function setActive(item, fromSpy = false) {
-        if (!item) return;
-        if (fromSpy && userNavLock) return;
-
-        items.forEach((el) => {
-            el.classList.remove('is-active');
-            el.removeAttribute('aria-current');
-        });
-        item.classList.add('is-active');
-        item.setAttribute('aria-current', 'page');
-        activeItem = item;
-        moveIndicator(item);
-    }
-
-    function lockSpyDuringScroll() {
-        userNavLock = true;
-        clearTimeout(scrollSettleTimer);
-    }
-
-    function scheduleSpyUnlock() {
-        clearTimeout(scrollSettleTimer);
-        scrollSettleTimer = setTimeout(() => {
-            userNavLock = false;
-        }, 180);
-    }
-
-    items.forEach((item) => {
-        item.addEventListener('click', (e) => {
-            const href = item.getAttribute('href');
-            if (!href?.startsWith('#')) return;
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if (!target) return;
-            lockSpyDuringScroll();
-            setActive(item);
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            item.blur();
-        });
-    });
-
-    window.addEventListener('scroll', () => {
-        if (userNavLock) scheduleSpyUnlock();
-    }, { passive: true });
-
-    const sections = items
-        .map((item) => document.getElementById(item.dataset.section))
-        .filter(Boolean);
-
-    if (sections.length) {
-        const spyObserver = new IntersectionObserver(
-            (entries) => {
-                if (userNavLock) return;
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                if (!visible.length) return;
-                const matchingItem = items.find(
-                    (item) => item.dataset.section === visible[0].target.id
-                );
-                if (matchingItem) setActive(matchingItem, true);
-            },
-            { rootMargin: '-35% 0px -40% 0px', threshold: [0, 0.2, 0.4, 0.6] }
-        );
-        sections.forEach((section) => spyObserver.observe(section));
-    }
-
-    requestAnimationFrame(() => {
-        moveIndicator(activeItem);
-        requestAnimationFrame(() => moveIndicator(activeItem));
-    });
-    window.addEventListener('resize', () => moveIndicator(activeItem));
+  });
+  document.querySelectorAll('.project, #experience .row, #about, #contact')
+    .forEach(item => observer.observe(item));
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    try {
-        document.querySelectorAll('a[href^="#"]:not(.dynamic-island__item)').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (!target) return;
-
-                target.setAttribute('tabindex', '-1');
-                target.focus();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                setTimeout(() => target.removeAttribute('tabindex'), 1000);
-            });
-        });
-
-        initTypingAnimation();
-        initDynamicIsland();
-
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-        function handleReducedMotion(mediaQuery) {
-            if (!mediaQuery.matches) return;
-
-            document.documentElement.style.setProperty('--transition-fast', '0.001s');
-            document.documentElement.style.setProperty('--transition-normal', '0.001s');
-
-            const particlesContainer = document.getElementById('particles-js');
-            if (particlesContainer) {
-                particlesContainer.style.display = 'none';
-            }
-        }
-
-        prefersReducedMotion.addEventListener('change', handleReducedMotion);
-        handleReducedMotion(prefersReducedMotion);
-    } catch (error) {
-        console.warn('Error during DOM initialization:', error);
-    }
-});

@@ -1,51 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0a0c12">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Site map for knivier.com - searchable directory of portfolio pages, Popcorn, Activerse, and project links.">
-    <title>Site map - Knivier</title>
+    <meta name="description" content="Find Knivier’s projects, app downloads, documentation, privacy policies and project stories.">
+    <title>Site map | Knivier</title>
     <link rel="canonical" href="https://knivier.com/help.html">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="src/images/knivier-icon.png">
+    <link rel="stylesheet" href="src/assets/css/index.css">
     <link rel="stylesheet" href="src/assets/css/help.css">
-    <link href="src/images/pfp.png" rel="icon" type="image/png">
 </head>
-<body>
-    <nav class="site-nav-help" aria-label="Primary">
-        <div class="site-nav-help__inner">
-            <a href="index.html">Home</a>
-            <span class="nav-sep" aria-hidden="true"></span>
-            <a href="index.html#about">About</a>
-            <a href="index.html#stats">Stats</a>
-            <a href="index.html#skills">Skills</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#timeline">Timeline</a>
-            <a href="index.html#contact">Contact</a>
-            <a href="tos-ssp.html">SSP</a>
-            <span class="nav-sep" aria-hidden="true"></span>
-            <span class="nav-current" aria-current="page">Site map</span>
-            <button type="button" class="nav-back" onclick="goBack()">Back</button>
+<body id="home">
+    <a class="skip" href="#searchInput">Skip to search</a>
+    <header>
+        <a class="brand" href="index.html">Knivier<span>.</span></a>
+        <nav aria-label="Main"><a href="index.html#projects">Work</a><a href="timeline.html">Timeline</a><a href="index.html#experience">Experience</a><a href="index.html#about">About</a></nav>
+        <a class="button outline" href="index.html#contact">Get in touch <span>↗</span></a>
+    </header>
+    <main>
+        <div class="heading">
+            <h1>Site map<span>.</span></h1>
+            <label class="search">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+                <input type="search" id="searchInput" aria-label="Search all links" placeholder="Search projects, downloads, guides…" autocomplete="off" spellcheck="false">
+                <kbd>/</kbd>
+            </label>
         </div>
-    </nav>
-
-    <main class="container">
-        <header class="hero">
-            <h1>Site map</h1>
-            <p>Search every page and link on this site. Press <kbd>/</kbd> to focus search, <kbd>Esc</kbd> to clear.</p>
-            <div class="search-shell">
-                <label class="sr-only" for="searchInput">Search pages</label>
-                <input type="search" class="search-input" id="searchInput" placeholder="Search by name, tag, path, or description" autocomplete="off" spellcheck="false">
-                <p class="search-meta" id="search-meta" aria-live="polite"></p>
+        <div class="directory">
+            <aside id="categories" aria-label="Filter by category"></aside>
+            <div>
+                <p id="search-meta" role="status"></p>
+                <div id="navigation-grid"></div>
+                <button id="reset" hidden>Clear search and filters</button>
+                <noscript>
+                    <a href="index.html">Portfolio</a> · <a href="timeline.html">Timeline</a> · <a href="https://getkailos.com/">Kailos</a> · <a href="kezar.html">Kezar</a> · <a href="popcorn.html">Popcorn</a> · <a href="activerse.html">Activerse</a>
+                </noscript>
             </div>
-        </header>
-
-        <div class="navigation-grid" id="navigation-grid"></div>
-        <p class="search-empty glass" id="search-empty" hidden>No matches. Try another keyword, or clear the search.</p>
-        <p class="help-hint">Add new pages in <code>src/assets/data/site-map-catalog.js</code>. Sitemap-only pages appear automatically under &ldquo;Also on this site.&rdquo;</p>
+        </div>
     </main>
-
+    <footer>© 2026 Knivier <a href="tos-ssp.html">Terms</a><a href="#home">Back to top ↑</a></footer>
     <script src="src/assets/data/site-map-catalog.js"></script>
     <script src="src/assets/js/help.js"></script>
 </body>

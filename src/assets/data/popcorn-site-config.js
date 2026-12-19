@@ -1,13 +1,4 @@
-/**
- * Popcorn microsite: URLs, version, external links.
- *
- * Update content without hunting HTML:
- *   - Nav / version / links  → this file
- *   - Landing hero/stats/Current/terminal → popcorn-landing-data.js
- *   - Shell chrome            → popcorn-shell.js
- *
- * data-popcorn-page on #site-shell: landing | about | kernel | source
- */
+// Shared navigation, release and links. The source snapshot has its own version.
 window.POPCORN_SITE = {
     version: "0.7",
 
@@ -18,13 +9,21 @@ window.POPCORN_SITE = {
     pages: {
         landing: "popcorn.html",
         about: "aboutpopcorn.html",
+        roadmap: "popcorn-roadmap.html",
         kernel: "popcorn-kernel.html",
         source: "popcorn-source.html",
     },
 
+    navigation: {
+        about: "About",
+        roadmap: "Roadmap",
+        kernel: "Kernel map",
+        source: "Code",
+        portfolio: "Portfolio ↗",
+    },
+
     external: {
         repo: "https://github.com/knivier/Popcorn",
-        roadmap: "https://github.com/knivier/Popcorn/blob/main/roadmap.md",
         changelog: "https://github.com/knivier/Popcorn/blob/main/CHANGELOG.md",
     },
 

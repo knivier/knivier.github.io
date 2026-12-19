@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://knivier.com/timeline.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://knivier.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -140,5 +145,15 @@
     <loc>https://knivier.com/AUWIKI/config.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://knivier.com/kezar.html</loc>
+  </url>
+  <url>
+    <loc>https://knivier.com/kezar-privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://knivier.com/popcorn-roadmap.html</loc>
+    <changefreq>monthly</changefreq>
   </url>
 </urlset>

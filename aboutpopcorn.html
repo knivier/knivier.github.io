@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-    <meta content="About Popcorn: UEFI-first exo/mono hybrid kernel for x86-64. C core, Rust drivers." name="description">
+    <meta content="Why I built Popcorn, how a computer starts and how to try the kernel in a virtual machine." name="description">
     <meta content="About Popcorn" property="og:title">
-    <meta content="Building the next kernel. Native UEFI. Layered C + Rust core." property="og:description">
+    <meta content="How Popcorn takes a computer from power-on to a command prompt." property="og:description">
     <meta content="website" property="og:type">
     <title>About Popcorn</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="src/images/popcorn-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="src/assets/css/aboutpopcorn.css" rel="stylesheet">
     <script defer src="src/assets/data/popcorn-site-config.js"></script>
@@ -16,84 +17,37 @@
 <body class="about-popcorn-page">
 <header class="site-shell" data-popcorn-page="about" id="site-shell" role="banner">
     <div class="site-shell__inner">
-        <nav class="site-breadcrumb"></nav>
-        <nav class="site-nav-pills"></nav>
+        <a class="pop-home" href="popcorn.html"><img src="src/images/popcorn.svg" alt="" width="36" height="36">Popcorn</a>
+        <nav aria-label="Popcorn"><a href="index.html">Portfolio</a></nav>
     </div>
 </header>
 
 <main class="about-main">
-<div class="container">
-    <h1>About Popcorn</h1>
-
-    <div class="map-callout">
-        <p><strong>UEFI first.</strong> Native <code>BOOTX64.EFI</code>, modern display modes, CI on the UEFI image.</p>
-        <div class="map-callout-links">
-            <a href="popcorn-kernel.html">Operation map</a>
-            <a href="https://github.com/knivier/Popcorn" rel="noopener noreferrer" target="_blank">Repository</a>
-            <a href="https://github.com/knivier/Popcorn/blob/main/roadmap.md" rel="noopener noreferrer" target="_blank">Roadmap</a>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>What it is</h2>
-        <p>Popcorn is an <strong>exo/mono hybrid</strong> kernel for x86-64. A layered core owns interrupts, memory, scheduling, and syscalls. New devices land in Rust. The longer goal is a real kernel on modern firmware, not a demo that only boots under old BIOS tricks.</p>
-    </div>
-
-    <div class="section">
-        <h2>How it is built</h2>
-        <div class="features">
-            <div class="feature-item">
-                <h3>UEFI + GRUB</h3>
-                <p>Primary path is UEFI. GRUB Multiboot2 ISO stays for a second boot check.</p>
-            </div>
-            <div class="feature-item">
-                <h3>C + Rust</h3>
-                <p>Asm/C keep entry, IDT, PMM, and early bring-up. Rust owns drivers, screen backends, pops, and the catalog.</p>
-            </div>
-            <div class="feature-item">
-                <h3>Driver network</h3>
-                <p>Devices register once and show up to the shell. Screen, serial, keyboard, clock, block, and more.</p>
-            </div>
-            <div class="feature-item">
-                <h3>Pop modules</h3>
-                <p>Small add-ons (sysinfo, cpu, memory, uptime, …). Dolphin is the in-kernel editor.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>v0.7 today</h2>
-        <ul class="about-list">
-            <li>✦ Boot: UEFI loader + GRUB ISO, <code>./scripts/core.sh</code>, QEMU smoke in CI</li>
-            <li>✦ Memory: PMM, 4-level paging, per-task address spaces</li>
-            <li>✦ Time/tasks: timer, preemption, sleep/wake</li>
-            <li>✦ Devices: Rust drives for screen, input, serial, block (ram/virtio/NVMe/USB)</li>
-            <li>✦ Shell: interactive console, drive/dev/disk/catalog commands</li>
-        </ul>
-        <p>Still ahead: ring-3 programs, ELF loader, full VFS, networking, real-hardware soak.</p>
-    </div>
-
-    <div class="section">
-        <h2>Build</h2>
-        <ul class="about-list">
-            <li>✦ <code>./scripts/core.sh</code> (build, QEMU, <code>test-uefi</code>)</li>
-            <li>✦ Needs NASM, ELF GCC/ld, rustc/cargo, QEMU, OVMF, ISO tools</li>
-        </ul>
-        <p>Below v1.0 is unstable. Scripts are AS-IS.</p>
-    </div>
-</div>
+    <h1>Why I built Popcorn</h1>
+    <p class="lead">I started Popcorn to learn how operating systems work. I wanted to understand what happens between pressing the power button and typing that first command.</p>
+    <h2>What happens when you switch on a computer?</h2>
+    <p>The computer starts with a small built-in program called firmware. It finds a loader, which puts Popcorn into memory and hands it control.</p>
+    <p>Popcorn then works out which memory it can use, sets up a clock and connects to devices like the keyboard and screen. Once those pieces are ready, it displays a prompt where you can type commands.</p>
+    <h2>How far along is it?</h2>
+    <p>Popcorn is experimental. You can try it in a virtual computer and use its built-in tools. I plan to build an operating system on top of this kernel. <a href="popcorn.html#coming">See what’s planned for 0.8.</a></p>
+    <details>
+        <summary>How the kernel is designed</summary>
+        <p>I’m combining two approaches. A monolithic kernel runs many services together. An exokernel gives software more direct control over hardware resources. I’m exploring how to keep the core small while letting new devices and commands share its services.</p>
+        <p>Assembly and C handle startup and basic resource management. Rust handles many device drivers, the pieces of code that translate between the kernel and hardware.</p>
+        <a href="popcorn-kernel.html">Explore the kernel map →</a>
+    </details>
+    <details id="build">
+        <summary>Run Popcorn in a virtual machine</summary>
+        <p>QEMU lets you try Popcorn without installing it on your computer. Download the project and follow the setup instructions for your platform in the <a data-external="repo">GitHub README</a>.</p>
+        <p>From the project folder, run these commands to build Popcorn and start it in QEMU.</p>
+        <pre><code>./scripts/core.sh all
+./scripts/core.sh run-uefi</code></pre>
+        <p>At the Popcorn prompt, type <code>sysinfo</code> to see what hardware it detected.</p>
+    </details>
 </main>
 
 <footer class="footer-popcorn">
     <p>&copy; 2026 Knivier. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a>. · <a href="tos-ssp.html">SSP</a></p>
 </footer>
-<script>
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".section").forEach((section) => observer.observe(section));
-</script>
 </body>
 </html>

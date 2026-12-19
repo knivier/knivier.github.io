@@ -5,57 +5,38 @@
  */
 window.SITE_MAP = {
     categories: [
-        {
-            id: "home",
-            title: "Home & this site",
-            description: "Main portfolio page, in-page sections, and this directory."
-        },
-        {
-            id: "popcorn",
-            title: "Popcorn kernel",
-            description: "Learn-by-reading x86-64 kernel microsite (v0.6)."
-        },
-        {
-            id: "activerse",
-            title: "Activerse",
-            description: "Origin (2D) and Frontier (3D) frameworks — product page, version log, and wikis."
-        },
-        {
-            id: "tools",
-            title: "Other on-site pages",
-            description: "Standalone utilities hosted in this repo."
-        },
-        {
-            id: "external",
-            title: "GitHub & external",
-            description: "Repos and sites linked from the portfolio (open in a new tab)."
-        },
-        {
-            id: "discovered",
-            title: "Also on this site",
-            description: "Pages found via sitemap.xml that are not listed above."
-        }
+        { id: "home", title: "Portfolio" },
+        { id: "kailos", title: "Kailos", icon: "kailos-icon.png" },
+        { id: "kezar", title: "Kezar", icon: "kezar-icon.png" },
+        { id: "popcorn", title: "Popcorn", icon: "popcorn.svg" },
+        { id: "activerse", title: "Activerse", icon: "activerse-logo.png" },
+        { id: "origin", title: "Origin guides" },
+        { id: "frontier", title: "Frontier guides" },
+        { id: "timeline", title: "Project stories" },
+        { id: "external", title: "Projects & profiles" },
+        { id: "tools", title: "Tools" },
+        { id: "discovered", title: "Other pages" }
     ],
     entries: [
         // Home
         {
-            title: "Home (portfolio)",
+            title: "Home",
             href: "index.html",
-            description: "Hero, about, stats, skills, featured projects, timeline, and contact.",
+            description: "Primary Projects, experience, project archive, about, and contact.",
             category: "home",
             tags: ["knivier", "agniva", "portfolio", "main"]
         },
         {
-            title: "Site map / help",
+            title: "Site map",
             href: "help.html",
-            description: "You are here - searchable directory of the whole site.",
+            description: "Search the directory of pages and resources.",
             category: "home",
             tags: ["sitemap", "help", "navigation"]
         },
         {
-            title: "SSP - Seamless Standard Promise",
+            title: "Terms of service",
             href: "tos-ssp.html",
-            description: "Terms of Software/Services: as-is software, open-source liability, data protection, licensing, and closed-source rules.",
+            description: "Software licenses, data protection and liability.",
             category: "home",
             tags: ["legal", "tos", "ssp", "terms", "license", "privacy"]
         },
@@ -67,81 +48,139 @@ window.SITE_MAP = {
             tags: ["about", "umich", "ann arbor"]
         },
         {
-            title: "Quick stats",
-            href: "index.html#stats",
-            description: "Years of experience and project counts.",
+            title: "Experience",
+            href: "index.html#experience",
+            description: "Product management, engineering, and research.",
             category: "home",
-            tags: ["stats"]
+            tags: ["product", "research"]
         },
         {
-            title: "Skill tree",
+            title: "Technical skills",
             href: "index.html#skills",
-            description: "Web, backend languages, Python, and platforms.",
+            description: "Embedded systems, systems programming, and languages.",
             category: "home",
             tags: ["skills"]
         },
         {
-            title: "Featured projects",
+            title: "Primary Projects",
             href: "index.html#projects",
-            description: "Activerse, Popcorn, Stressor, and Fenrirwatch.",
+            description: "Popcorn, Kailos, SkyCell, and Kezar.",
             category: "home",
             tags: ["projects", "featured"]
         },
         {
-            title: "Project timeline",
+            title: "Personal Project Timeline",
+            href: "timeline.html",
+            description: "Explore projects by year, from Kezar back to PalBot.",
+            category: "home",
+            tags: ["timeline", "projects", "hackathons"]
+        },
+        {
+            title: "Project archive",
             href: "index.html#timeline",
-            description: "Chronological highlights with links to repos and external sites.",
+            description: "Projects with links to repos and external sites.",
             category: "home",
             tags: ["timeline"]
         },
         {
             title: "Contact",
             href: "index.html#contact",
-            description: "Official Knivier emails (bugs@, help@, enquiry@, legal@), Discord handle, GitHub, YouTube, and SSP terms.",
+            description: "Knivier email contacts, GitHub, YouTube, and SSP terms.",
             category: "home",
-            tags: ["contact", "email", "discord", "bugs", "help", "enquiry", "legal"]
+            tags: ["contact", "email", "bugs", "help", "enquiry", "legal"]
         },
 
+        { title: "Kailos", href: "https://getkailos.com/", category: "kailos", description: "A student planner built around the time each task takes." },
+        { title: "Download Kailos", href: "https://getkailos.com/#download", category: "kailos", description: "Choose your device and get the app." },
+        { title: "Features", href: "https://getkailos.com/#features", category: "kailos", description: "An overview of the planning tools." },
+        { title: "Calendar", href: "https://getkailos.com/#calendar", category: "kailos", description: "See how tasks fit into a day." },
+        { title: "Import coursework", href: "https://getkailos.com/#imports", category: "kailos", description: "Bring in deadlines from a school calendar." },
+        { title: "U-M Canvas guide", href: "https://getkailos.com/#umich", category: "kailos", description: "Plan University of Michigan assignments." },
+        { title: "Project planning", href: "https://getkailos.com/#projects", category: "kailos", description: "Split larger projects into daily sessions." },
+        { title: "Kailos on iPhone", href: "https://getkailos.com/#iphone", category: "kailos", description: "Explore the mobile app." },
+        { title: "Device sync", href: "https://getkailos.com/#sync", category: "kailos", description: "Keep tasks in sync across devices." },
+        { title: "Themes", href: "https://getkailos.com/#themes", category: "kailos", description: "Personalize the look of the planner." },
+        { title: "Why Kailos", href: "https://getkailos.com/#why", category: "kailos", description: "What inspired the planner." },
+        { title: "Made at Michigan", href: "https://getkailos.com/#made", category: "kailos", description: "How students helped test Kailos." },
+        { title: "Frequently asked questions", href: "https://getkailos.com/#faq", category: "kailos", description: "Find answers about using Kailos." },
+        { title: "Release notes", href: "https://getkailos.com/changelog.html", category: "kailos", description: "See what changed in each release." },
+        { title: "Privacy policy", href: "https://getkailos.com/privacy.html", category: "kailos", description: "How Kailos handles your data." },
+        { title: "Terms of service", href: "https://getkailos.com/terms.html", category: "kailos", description: "Terms for using Kailos." },
+        { title: "Apple App Store", href: "https://apps.apple.com/us/app/kailos/id6828101731", category: "kailos", description: "Kailos for iPhone." },
+        { title: "Microsoft Store", href: "https://apps.microsoft.com/store/detail/9P3S0FR7DPVJ?cid=DevShareMCLPCS", category: "kailos", description: "Kailos for Windows." },
+        { title: "Kezar", href: "kezar.html", category: "kezar", description: "An adaptive keyboard for iPhone." },
+        { title: "Keyboard features", href: "kezar.html#features", category: "kezar", description: "Explore typing and personalization." },
+        { title: "Get support", href: "kezar.html#support", category: "kezar", description: "Ask a question or report a bug." },
+        { title: "Privacy policy", href: "kezar-privacy.html", category: "kezar", description: "How Kezar handles your data." },
+        { title: "On-device data", href: "kezar-privacy.html#on-iphone", category: "kezar", description: "What stays on your iPhone." },
+        { title: "Account data", href: "kezar-privacy.html#account", category: "kezar", description: "What changes when you sign in." },
+        { title: "Typing statistics", href: "kezar-privacy.html#percentiles", category: "kezar", description: "How typing speed comparisons work." },
+        { title: "GIFs", href: "kezar-privacy.html#gifs", category: "kezar", description: "Privacy when searching for GIFs." },
+        { title: "Full Access", href: "kezar-privacy.html#full-access", category: "kezar", description: "What the keyboard permission allows." },
+        { title: "Delete your data", href: "kezar-privacy.html#deleting", category: "kezar", description: "Remove your account and saved data." },
+        { title: "Upcoming release", href: "popcorn.html#coming", category: "popcorn", description: "Planned drivers, installation, networking, user space and POSIX support." },
+        { title: "Run Popcorn", href: "aboutpopcorn.html#build", category: "popcorn", description: "Build and launch Popcorn in QEMU." },
+        { title: "Roadmap", href: "popcorn-roadmap.html", category: "popcorn", description: "Completed milestones, current work and estimated dates." },
+        { title: "Release notes", href: "https://github.com/knivier/Popcorn/blob/main/CHANGELOG.md", category: "popcorn", description: "Read the changelog." },
+        { title: "Activerse Origin", href: "activerse.html#origin", category: "activerse", description: "2D game development in Java." },
+        { title: "Activerse Frontier", href: "activerse.html#frontier", category: "activerse", description: "3D framework built with Rust." },
+        { title: "Origin releases", href: "https://github.com/knivier/Activerse/releases", category: "activerse", description: "Downloads and version history." },
+        { title: "Kezar", href: "timeline.html#kezar", category: "timeline", description: "2026 · iOS · Machine learning" },
+        { title: "Kailos", href: "timeline.html#kailos", category: "timeline", description: "2026 · Product development" },
+        { title: "Activerse Frontier", href: "timeline.html#frontier", category: "timeline", description: "2026 · Rust · 3D engine" },
+        { title: "Kinera", href: "timeline.html#kinera", category: "timeline", description: "2026 · SpartaHack 11 · Computer vision" },
+        { title: "SkyCell", href: "timeline.html#skycell", category: "timeline", description: "2025 · Apex Hackathon · Radio hardware" },
+        { title: "WizViz", href: "timeline.html#wizviz", category: "timeline", description: "2025 · SpartaHack X · OpenCV" },
+        { title: "Popcorn", href: "timeline.html#popcorn", category: "timeline", description: "2025 · x86-64 · Kernel development" },
+        { title: "Gravience", href: "timeline.html#gravience", category: "timeline", description: "2025 · Cybersecurity · VBScript" },
+        { title: "Activerse Origin", href: "timeline.html#origin", category: "timeline", description: "2024 · Java · 2D engine" },
+        { title: "Personal portfolio", href: "timeline.html#portfolio", category: "timeline", description: "2024 · Web development" },
+        { title: "Troll Game", href: "timeline.html#troll-game", category: "timeline", description: "2024 · AP Computer Science A" },
+        { title: "SpartaBest", href: "timeline.html#spartabest", category: "timeline", description: "2023 · SpartaHack 8" },
+        { title: "PalBot", href: "timeline.html#palbot", category: "timeline", description: "2019 · Python · Discord" },
+        { title: "AI disclosure", href: "timeline.html#ai-note", category: "home", description: "How I use AI in personal projects." },
+        { title: "Portfolio source", href: "https://github.com/knivier/knivier.github.io", category: "external", description: "Source code for this site." },
+        { title: "Buy me a coffee", href: "https://buymeacoffee.com/knivier", category: "external", description: "Support my work." },
         // Popcorn
         {
             title: "Popcorn home",
             href: "popcorn.html",
-            description: "Landing, spec chips, demo terminal (shell / build tabs), and bug reports.",
+            description: "See what Popcorn can do and explore how it works.",
             category: "popcorn",
             tags: ["kernel", "os", "qemu", "bugs", "contact"]
         },
         {
             title: "Popcorn - report bugs",
             href: "popcorn.html#contact",
-            description: "Report Popcorn and other Knivier-branded bugs to bugs@knivier.com.",
+            description: "Report Popcorn and other Knivier-branded bugs.",
             category: "popcorn",
             tags: ["contact", "bugs", "email"]
         },
         {
             title: "About Popcorn",
             href: "aboutpopcorn.html",
-            description: "What it is, features, pops, build requirements, status.",
+            description: "Why I built it and how to run it in a virtual machine.",
             category: "popcorn",
             tags: ["about"]
         },
         {
-            title: "Operation map",
+            title: "Kernel map",
             href: "popcorn-kernel.html",
-            description: "Boot chain, init order, interactive tree, and Mermaid diagrams.",
+            description: "Follow startup, keyboard input, timer ticks and system calls.",
             category: "popcorn",
             tags: ["boot", "vmm", "scheduler"]
         },
         {
             title: "Source catalog",
             href: "popcorn-source.html",
-            description: "Every core/ and pops/ file with a dependency graph.",
+            description: "Explore an earlier snapshot of the kernel file by file.",
             category: "popcorn",
             tags: ["source", "catalog", "graph"]
         },
         {
             title: "Popcorn on GitHub",
             href: "https://github.com/knivier/Popcorn",
-            description: "Source repository and roadmap.",
+            description: "Kernel source repository.",
             category: "popcorn",
             tags: ["github", "repo"],
             external: true
@@ -158,7 +197,7 @@ window.SITE_MAP = {
         {
             title: "Activerse - report bugs",
             href: "activerse.html#contact",
-            description: "Report Activerse and other Knivier-branded bugs to bugs@knivier.com.",
+            description: "Report Activerse and other Knivier-branded bugs.",
             category: "activerse",
             tags: ["contact", "bugs", "email"]
         },
@@ -205,109 +244,109 @@ window.SITE_MAP = {
             tags: ["wiki", "docs", "insider"]
         },
         {
-            title: "Wiki - Chapter 1",
+            title: "1. Your first world",
             href: "ActiWiki/chapter1.html",
             description: "Create a Player, a World, and start it from Main.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Wiki - Chapter 2",
+            title: "2. Settings and logs",
             href: "ActiWiki/chapter2.html",
             description: "Activerse.properties, debug overlay, and logs.log.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Wiki - Chapter 3",
+            title: "3. Error codes",
             href: "ActiWiki/chapter3.html",
             description: "ACEHS error codes for Engine and Utils.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Wiki - Chapter 4",
+            title: "4. Images and sound",
             href: "ActiWiki/chapter4.html",
             description: "Images, WAV sound, and where asset files live.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Wiki - Chapter 5",
+            title: "5. Collision and scoring",
             href: "ActiWiki/chapter5.html",
             description: "Other actors, collision, collecting items, and a score.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Wiki - Chapter 6",
+            title: "6. Camera and tools",
             href: "ActiWiki/chapter6.html",
             description: "v1.4.2 toolkit: Camera, interpolation, ResourcePaths, utils.",
-            category: "activerse",
+            category: "origin",
             tags: ["wiki", "chapter", "origin"]
         },
         {
-            title: "Frontier Wiki - A world",
+            title: "A world",
             href: "AUWIKI/world.html",
             description: "Subclass World and Actor in Activerse Frontier; start from cgame.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - The clock",
+            title: "The clock",
             href: "AUWIKI/clock.html",
             description: "Monotonic clock, frame timing, body step, and gameplay ticks.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Input",
+            title: "Input",
             href: "AUWIKI/input.html",
             description: "Stamped input ring, look deltas, key edges, and InputMap bindings.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Physics",
+            title: "Physics",
             href: "AUWIKI/physics.html",
             description: "Player body, Java parity, and the 1 ms Rust integrator.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Drawing",
+            title: "Drawing",
             href: "AUWIKI/drawing.html",
             description: "Chunk meshes, UI, audio, and the player avatar.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Games",
+            title: "Games",
             href: "AUWIKI/games.html",
             description: "Sandbox, OptiShoot, and how sample games sit in cgame.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Native core",
+            title: "Native core",
             href: "AUWIKI/native.html",
             description: "activerse_core Rust library and the FFM Java bridge.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
         {
-            title: "Frontier Wiki - Config",
+            title: "Config",
             href: "AUWIKI/config.html",
             description: "Activerse.toml, settings.ini, and world saves.",
-            category: "activerse",
+            category: "frontier",
             tags: ["wiki", "frontier"]
         },
 
         // Tools
         {
-            title: "School countdown",
+            title: "Graduation countdown",
             href: "countdown.html",
-            description: "Holiday / break countdown page.",
+            description: "University of Michigan Class of 2030, academic breaks and final exams.",
             category: "tools",
             tags: ["countdown", "calendar"]
         },
@@ -327,22 +366,6 @@ window.SITE_MAP = {
             description: "Form grading / CV project (Spartahack 11).",
             category: "external",
             tags: ["github", "cv", "hackathon"],
-            external: true
-        },
-        {
-            title: "Fenrirwatch",
-            href: "https://github.com/knivinstitute/fenrirwatch",
-            description: "Windows security / auditing tool (Rust).",
-            category: "external",
-            tags: ["github", "rust", "security"],
-            external: true
-        },
-        {
-            title: "Stressor",
-            href: "https://github.com/knivinstitute/Stressor",
-            description: "Windows stress-testing tool (Rust).",
-            category: "external",
-            tags: ["github", "rust"],
             external: true
         },
         {
@@ -380,15 +403,15 @@ window.SITE_MAP = {
         {
             title: "Troll Game",
             href: "https://github.com/knivier/trollgame",
-            description: "Text adventure (discontinued).",
+            description: "A text adventure built for my Java class.",
             category: "external",
             tags: ["github", "game"],
             external: true
         },
         {
-            title: "Pal Bot",
+            title: "PalBot",
             href: "https://github.com/knivier/PalBot",
-            description: "Discord bot template.",
+            description: "My first Python Discord bot.",
             category: "external",
             tags: ["github", "discord", "bot"],
             external: true

@@ -4,7 +4,7 @@
  */
 window.POPCORN_SOURCE_CATALOG = {
     meta: {
-        /* Keep version aligned with src/assets/data/popcorn-site-config.js */
+        /* Snapshot version. Change only when the catalog itself is updated. */
         version: "0.6",
         scope: "src/core + src/pops (23 C/asm units; key headers keyboard_queue.h and vmm.h described inline). 0.6 adds vmm.c and removes obsolete placeholders.",
         docNote: "For boot/runtime flow, see the operation map page.",

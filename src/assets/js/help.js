@@ -8,10 +8,14 @@
     const grid = document.getElementById("navigation-grid");
     const searchInput = document.getElementById("searchInput");
     const resultMeta = document.getElementById("search-meta");
-    const emptyState = document.getElementById("search-empty");
+    const filters = document.querySelector("#categories");
+    const reset = document.querySelector("#reset");
 
-    let entries = [...catalog.entries];
-    let categories = [...catalog.categories];
+    const entries = [...catalog.entries];
+    const categories = catalog.categories;
+    const params = new URLSearchParams(location.search);
+    let active = categories.some(c => c.id === params.get("group")) ? params.get("group") : "all";
+    searchInput.value = params.get("q") || "";
 
     function normalize(text) {
         return String(text || "")
@@ -33,6 +37,8 @@
             entry.description,
             entry.href,
             entry.category,
+            categories.find(c => c.id === entry.category)?.title,
+            ["origin","frontier"].includes(entry.category) ? "Activerse wiki" : "",
             ...(entry.tags || []),
             entry.keywords || ""
         ].join(" "));
@@ -67,6 +73,7 @@
     function sitePathFromLoc(loc) {
         try {
             const url = new URL(loc);
+            if (url.hostname !== "knivier.com") return null;
             let path = url.pathname.replace(/^\//, "");
             if (!path || path.endsWith("/")) path = path + "index.html";
             if (!path.endsWith(".html") && !path.includes(".")) path = path.replace(/\/?$/, "/index.html");
@@ -102,7 +109,7 @@
                 entries.push({
                     title: pathToTitle(path),
                     href: path,
-                    description: "Discovered from sitemap.xml",
+                    description: path,
                     category: "discovered",
                     tags: ["sitemap", "auto"]
                 });
@@ -115,123 +122,102 @@
         }
     }
 
-    function render(activeEntries = entries, query = "") {
+    const buttons = new Map();
+    function node(tag, text) {
+        const element = document.createElement(tag);
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    for (const category of [{id:"all", title:"All links"}, ...categories]) {
+        const button = node("button", category.title);
+        const count = node("span");
+        button.append(count);
+        button.onclick = () => {
+            active = category.id;
+            render();
+            if (grid.getBoundingClientRect().top < 0) {
+                document.querySelector(".heading").scrollIntoView();
+            }
+        };
+        filters.append(button);
+        buttons.set(category.id, {button,count});
+    }
+
+    function linkRow(entry) {
+        const row = node("li");
+        const link = node("a");
+        const external = /^https?:/i.test(entry.href);
+        link.href = entry.href;
+        if (external) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+        const arrow = node("span",external ? "↗" : "→");
+        arrow.setAttribute("aria-hidden","true");
+        link.append(node("b",entry.title), arrow, node("p",entry.description));
+        row.append(link);
+        return row;
+    }
+
+    function render() {
+        const query = searchInput.value.trim();
         const tokens = tokenize(query);
-        const byCategory = new Map(categories.map((c) => [c.id, []]));
-
-        const ranked = activeEntries
-            .map((entry) => ({ entry, score: scoreEntry(entry, tokens) }))
-            .filter((row) => row.score > 0)
-            .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
-
-        for (const { entry } of ranked) {
-            if (!byCategory.has(entry.category)) byCategory.set(entry.category, []);
-            byCategory.get(entry.category).push(entry);
+        const groups = new Map(categories.map(c => [c.id, []]));
+        const matches = entries.map(entry => ({entry,score:scoreEntry(entry,tokens)}))
+            .filter(row => row.score).sort((a,b) => b.score-a.score);
+        for (const {entry} of matches) groups.get(entry.category).push(entry);
+        for (const [id,{button,count}] of buttons) {
+            button.hidden = id === "discovered" && !entries.some(e => e.category === id);
+            button.setAttribute("aria-pressed",id === active);
+            count.textContent = id === "all" ? matches.length : groups.get(id).length;
         }
-
-        grid.innerHTML = "";
-        let visibleCount = 0;
-
-        for (const category of categories) {
-            const list = byCategory.get(category.id) || [];
-            if (!list.length) continue;
-            if (category.id === "discovered" && !list.length) continue;
-
-            visibleCount += list.length;
-
-            const section = document.createElement("section");
-            section.className = "nav-section glass";
-            section.dataset.category = category.id;
-
-            const header = document.createElement("div");
-            header.className = "section-header";
-            header.innerHTML = `<h2 class="section-title">${escapeHtml(category.title)}</h2>`;
-
-            const desc = document.createElement("p");
-            desc.className = "section-description";
-            desc.textContent = category.description;
-
-            const ul = document.createElement("ul");
-            ul.className = "page-list";
-
-            for (const entry of list) {
-                const li = document.createElement("li");
-                li.className = "page-item";
-                li.dataset.search = haystack(entry);
-
-                const isExternal = entry.external || /^https?:/i.test(entry.href);
-                const a = document.createElement("a");
-                a.className = "page-link";
-                a.href = entry.href;
-                a.textContent = entry.title;
-                if (isExternal) {
-                    a.target = "_blank";
-                    a.rel = "noopener noreferrer";
-                }
-
-                const p = document.createElement("p");
-                p.className = "page-description";
-                p.textContent = entry.description;
-
-                li.appendChild(a);
-                li.appendChild(p);
-                ul.appendChild(li);
+        const total = active === "all" ? matches.length : groups.get(active).length;
+        resultMeta.textContent = total ? total + (total === 1 ? " link" : " links") : "No links match this search.";
+        reset.hidden = total > 0;
+        grid.replaceChildren();
+        const order = categories.filter(c => groups.get(c.id).length && (active === "all" || c.id === active));
+        if (tokens.length) order.sort((a,b) => matches.findIndex(m => m.entry.category === a.id) - matches.findIndex(m => m.entry.category === b.id));
+        for (const category of order) {
+            const section = node("section");
+            const heading = node("h2");
+            if (category.icon) {
+                const icon = node("img");
+                icon.src = "src/images/" + category.icon;
+                icon.width = icon.height = 34;
+                icon.alt = "";
+                heading.append(icon);
             }
-
-            section.appendChild(header);
-            section.appendChild(desc);
-            section.appendChild(ul);
-            grid.appendChild(section);
+            heading.append(category.title);
+            const list = node("ul");
+            for (const entry of groups.get(category.id)) list.append(linkRow(entry));
+            section.append(heading, list);
+            grid.append(section);
         }
-
-        if (resultMeta) {
-            if (!query.trim()) {
-                resultMeta.textContent = `${entries.length} pages & links`;
-            } else {
-                resultMeta.textContent = `${visibleCount} result${visibleCount === 1 ? "" : "s"} for "${query.trim()}"`;
-            }
-        }
-
-        if (emptyState) {
-            emptyState.hidden = visibleCount > 0;
+        if (location.protocol !== "file:") {
+            const url = new URL(location.href);
+            if (query) url.searchParams.set("q",query);
+            else url.searchParams.delete("q");
+            if (active !== "all") url.searchParams.set("group",active);
+            else url.searchParams.delete("group");
+            history.replaceState(null,"",url);
         }
     }
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    function applySearch() {
-        const q = searchInput.value;
-        render(entries, q);
-    }
-
-    searchInput.addEventListener("input", applySearch);
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            searchInput.value = "";
-            applySearch();
-            searchInput.blur();
-        }
-        if (e.key === "/" && document.activeElement !== searchInput && document.activeElement?.tagName !== "INPUT") {
-            e.preventDefault();
+    reset.onclick = () => {
+        active = "all";
+        searchInput.value = "";
+        render();
+        searchInput.focus();
+    };
+    searchInput.addEventListener("input",render);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") reset.click();
+        if (event.key === "/" && !event.metaKey && !event.ctrlKey && document.activeElement !== searchInput) {
+            event.preventDefault();
             searchInput.focus();
         }
     });
-
-    window.goBack = function goBack() {
-        if (document.referrer && document.referrer.includes(window.location.hostname)) {
-            window.history.back();
-        } else {
-            window.location.href = "index.html";
-        }
-    };
-
     render();
     mergeSitemapDiscoveries();
 })();

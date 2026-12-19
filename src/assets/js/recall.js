@@ -26,10 +26,12 @@
   // After an interrupted load, leave the archive navigable without opening a frame.
   const guardKey = 'recall-preview-start';
   let guardTimer;
-  let paused = false;
+  const compact = matchMedia('(max-width: 760px)');
+  const manualStart = compact.matches || matchMedia('(pointer: coarse)').matches;
+  let paused = manualStart;
   try {
     const started = Number(sessionStorage.getItem(guardKey));
-    paused = started > 0 && Date.now() - started < 30000;
+    paused = manualStart || started > 0 && Date.now() - started < 30000;
   } catch { /* Storage is optional. */ }
 
   function disarmGuard() {
@@ -61,7 +63,7 @@
   const observer = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
   function mount(screen, edition, direction = 1) {
     if (paused) return;
-    armGuard();
+    if (!manualStart) armGuard();
     // A hidden iframe still owns a full document and decoded images. Never cache it.
     screen.replaceChildren();
     const frame = document.createElement('iframe');
@@ -69,11 +71,7 @@
     frame.title = label(edition);
     frame.style.setProperty('--offset', direction * 28 + 'px');
     frame.className = 'arriving';
-    // Avoid expensive full-page compositing layers on high-density phone displays.
-    const html = compact.matches ? edition.html.replace('</head>',
-      '<style>*,*::before,*::after{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style></head>') : edition.html;
-    frame.srcdoc = html.replace(/recall-image:([a-f0-9]+)/g,
-      (_, blob) => window.SITE_RECALL_IMAGES[blob]);
+    frame.src = edition.url;
     screen.dataset.commit = edition.commit;
     screen.append(frame);
     fit(screen);
@@ -242,7 +240,6 @@
     mobile.setAttribute('aria-pressed', active);
     document.querySelectorAll('.pane .screen').forEach(fit);
   }
-  const compact = matchMedia('(max-width: 760px)');
   setPhone(compact.matches);
   compact.addEventListener('change', event => setPhone(event.matches));
   mobile.onclick = () => setPhone(!document.body.classList.contains('phone'));
@@ -280,9 +277,20 @@
   }
   function displayRecovery() {
     $('#recovery').hidden = !paused;
+    $('#close-preview').hidden = paused || !manualStart;
     $('.stage').hidden = paused;
     for (const control of [play, compare, mobile, expand]) control.disabled = paused;
   }
+  $('#close-preview').onclick = () => {
+    stop();
+    if (document.body.classList.contains('expanded')) expand.click();
+    if (!$('#reference').hidden) compare.click();
+    observer.disconnect();
+    $('#selected .screen').replaceChildren();
+    paused = true;
+    displayRecovery();
+    $('#resume').focus();
+  };
   $('#resume').onclick = () => {
     paused = false;
     displayRecovery();

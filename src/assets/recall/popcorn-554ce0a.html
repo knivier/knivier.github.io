@@ -1,0 +1,680 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>A kernel you could explore</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><style>/* Shared shell for Popcorn pages: typography, Tahoe-style glass chrome, footer.
+   Keeps mint/dark identity; pairs with popcorn.css / aboutpopcorn.css / popcorn-kernel.css */
+
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-darker: #000000;
+    --accent: #00ff9d;
+    --accent-dim: rgba(0, 255, 157, 0.45);
+    --text: #e0e0e0;
+    --text-muted: rgba(224, 224, 224, 0.55);
+    --glass-bg: rgba(28, 28, 30, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-strong: rgba(255, 255, 255, 0.18);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-highlight);
+    --radius-pill: 9999px;
+    --radius-panel: 14px;
+    --blur-glass: saturate(180%) blur(20px);
+    /* Space for fixed .site-shell so main content is not covered */
+    --site-shell-safe: 5.75rem;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--site-shell-safe);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Reserve top space for fixed header (in-flow content starts below shell) */
+body:has(> header.site-shell) {
+    padding-top: var(--site-shell-safe);
+}
+
+code,
+kbd,
+pre,
+.font-mono,
+.terminal-content,
+.tree-node__row,
+.detail-panel__pre {
+    font-family: "Fira Code", ui-monospace, "Cascadia Code", monospace;
+}
+
+a {
+    color: inherit;
+}
+
+.site-shell {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 0.75rem 1.25rem;
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.55));
+    backdrop-filter: var(--blur-glass);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-shell.site-shell--compact {
+    padding: 0.5rem 1rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.site-shell__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.site-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+}
+
+.site-breadcrumb a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-breadcrumb a:hover {
+    color: var(--accent);
+}
+
+.crumb-sep {
+    opacity: 0.35;
+    user-select: none;
+}
+
+.crumb--here {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.site-nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur-glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.nav-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--glass-border-strong);
+    background: rgba(40, 40, 42, 0.82);
+}
+
+.nav-pill--accent {
+    border-color: rgba(0, 255, 157, 0.35);
+    color: var(--accent);
+    background: rgba(0, 255, 157, 0.08);
+}
+
+.nav-pill--accent:hover {
+    background: rgba(0, 255, 157, 0.14);
+    border-color: rgba(0, 255, 157, 0.5);
+}
+
+.nav-pill--external::after {
+    content: "↗";
+    margin-left: 0.35rem;
+    font-size: 0.7rem;
+    opacity: 0.65;
+}
+
+.footer-popcorn {
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: auto;
+}
+
+.footer-popcorn a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.footer-popcorn a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    :root {
+        /* Header may wrap to two rows (breadcrumb + pills) */
+        --site-shell-safe: 6.85rem;
+    }
+}
+
+@media (max-width: 720px) {
+    :root {
+        /* Matches one-row shell height incl. safe-area */
+        --site-shell-safe: calc(4.85rem + env(safe-area-inset-top, 0px));
+    }
+
+    .site-shell {
+        padding: 0.45rem 0.6rem;
+        padding-top: calc(0.45rem + env(safe-area-inset-top, 0px));
+    }
+
+    .site-shell.site-shell--compact {
+        padding: 0.4rem 0.55rem;
+    }
+
+    .site-shell__inner {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .site-breadcrumb {
+        flex: 0 1 42%;
+        min-width: 0;
+        max-width: 42vw;
+        font-size: 0.68rem;
+        padding: 0.28rem 0.45rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .site-nav-pills {
+        flex: 1 1 0;
+        min-width: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 0.3rem;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .site-nav-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-pill {
+        flex-shrink: 0;
+        padding: 0.3rem 0.55rem;
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-breadcrumb {
+        max-width: 36vw;
+        font-size: 0.62rem;
+    }
+}
+
+
+:root {
+    --terminal-bg: rgba(0, 0, 0, 0.82);
+}
+
+body.popcorn-landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.popcorn-main {
+    flex: 1;
+}
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Top spacing: body already reserves --site-shell-safe for fixed header */
+    padding: 1.25rem 0 2.5rem;
+}
+
+.hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-canvas__layer {
+    position: absolute;
+    inset: -20%;
+    opacity: 0.35;
+    filter: blur(80px);
+    animation: hero-drift 18s ease-in-out infinite;
+}
+
+.hero-canvas__layer--1 {
+    background: radial-gradient(circle at 30% 40%, rgba(0, 255, 157, 0.35), transparent 55%);
+}
+
+.hero-canvas__layer--2 {
+    background: radial-gradient(circle at 70% 60%, rgba(0, 200, 170, 0.22), transparent 50%);
+    animation-delay: -6s;
+}
+
+.hero-canvas__layer--3 {
+    background: radial-gradient(circle at 50% 100%, rgba(0, 90, 70, 0.45), transparent 45%);
+    animation-delay: -12s;
+}
+
+.hero-canvas__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+        linear-gradient(rgba(0, 255, 157, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 157, 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-canvas__layer {
+        animation: none;
+        opacity: 0.25;
+    }
+}
+
+@keyframes hero-drift {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(4%, -3%) scale(1.05);
+    }
+    66% {
+        transform: translate(-3%, 4%) scale(0.98);
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.82) 100%);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 92%;
+    max-width: 1100px;
+    padding: 1.5rem 1.25rem;
+}
+
+.hero-lead {
+    max-width: 52rem;
+}
+
+.hero-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1.05;
+}
+
+.version-pill {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(0, 255, 157, 0.35);
+    color: var(--accent);
+    background: rgba(0, 255, 157, 0.08);
+}
+
+.spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.spec-chip {
+    font-family: "Fira Code", monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.02em;
+}
+
+.hero-lead p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 40rem;
+    margin-bottom: 0;
+    line-height: 1.65;
+}
+
+.hero-lead .hero-lead-more {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    color: rgba(180, 190, 185, 0.78);
+    max-width: 40rem;
+}
+
+.hero-lead-more a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-lead-more a:hover {
+    text-decoration: underline;
+}
+
+.hero-lead code {
+    font-size: 0.88em;
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background: rgba(0, 255, 157, 0.1);
+    border: 1px solid rgba(0, 255, 157, 0.2);
+    color: var(--accent);
+}
+
+.terminal {
+    background: var(--terminal-bg);
+    border-radius: var(--radius-panel);
+    padding: 0;
+    margin-top: 1.75rem;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 255, 157, 0.12);
+    border: 1px solid rgba(0, 255, 157, 0.14);
+    backdrop-filter: saturate(160%) blur(12px);
+    overflow: hidden;
+}
+
+.terminal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.terminal-header {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-button {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f56;
+}
+
+.terminal-button:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.terminal-button:nth-child(3) {
+    background: #27c93f;
+}
+
+.terminal-tabs {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.terminal-tab {
+    font-family: "Fira Code", monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.terminal-tab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.terminal-tab[aria-selected="true"] {
+    color: var(--accent);
+    border-color: rgba(0, 255, 157, 0.35);
+    background: rgba(0, 255, 157, 0.08);
+}
+
+.terminal-body {
+    padding: 1rem 1.1rem 1.25rem;
+    min-height: 14rem;
+}
+
+.terminal-content {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--accent);
+}
+
+.terminal-content .line {
+    margin-bottom: 0.15rem;
+}
+
+.terminal-content .prompt {
+    color: rgba(0, 255, 157, 0.85);
+    font-weight: 600;
+}
+
+.terminal-content .cmd {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.terminal-content .out {
+    color: rgba(200, 230, 215, 0.78);
+}
+
+.terminal-content .dim {
+    color: var(--text-muted);
+}
+
+.cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 1rem 0 2rem;
+        min-height: min(100vh, 100dvh);
+    }
+
+    .terminal-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .terminal-body {
+        min-height: 12rem;
+    }
+}
+
+    *,*::before,*::after {animation:none!important;transition:none!important;cursor:auto!important}
+    .tagline,.fade-in-up,.animate-slide-in,.stagger-animation>*,.reveal,.code-line {opacity:1!important;transform:none!important}
+    .cursor-trail,.custom-cursor,.dynamic-island,.skip-nav,#close-banner,.board-toggle {display:none!important}
+    a,button {pointer-events:none}
+    @media (max-width:760px), (pointer:coarse) {
+        *,*::before,*::after {filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    }
+    </style></head><body class="popcorn-landing">
+
+<header class="site-shell" data-popcorn-page="landing" id="site-shell" role="banner">
+    <div class="site-shell__inner">
+        <nav class="site-breadcrumb">Portfolio / Popcorn</nav>
+        <nav class="site-nav-pills"><a class="nav-pill">Popcorn</a><a class="nav-pill">About</a><a class="nav-pill">Operation map</a><a class="nav-pill">Source</a><a class="nav-pill">Repository</a><a class="nav-pill">Roadmap</a></nav>
+    </div>
+</header>
+
+<main class="popcorn-main">
+<div class="hero">
+    <div aria-hidden="true" class="hero-canvas">
+        <div class="hero-canvas__layer hero-canvas__layer--1"></div>
+        <div class="hero-canvas__layer hero-canvas__layer--2"></div>
+        <div class="hero-canvas__layer hero-canvas__layer--3"></div>
+        <div class="hero-canvas__grid"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="content">
+        <div class="hero-lead">
+            <div class="hero-title-row">
+                <h1>Popcorn</h1>
+                <span class="version-pill">v0.5 · pre-1.0</span>
+            </div>
+            <div class="spec-chips" aria-label="What this project is">
+                <span class="spec-chip">64-bit PC (x86-64)</span>
+                <span class="spec-chip">Boots from a GRUB disk image</span>
+                <span class="spec-chip">Mostly C, a little assembly</span>
+                <span class="spec-chip">Classic text-mode screen</span>
+                <span class="spec-chip">Timers, keyboard, multitasking</span>
+                <span class="spec-chip">Runs in QEMU</span>
+            </div>
+            <p>Popcorn is a <strong>learning kernel</strong>: a small operating-system core you can boot in an emulator, read line by line, and change without fighting a huge codebase. When it starts, it prepares memory, a system clock, and basic multitasking, then opens a simple <strong>text console</strong> where you type commands—while a background clock keeps ticking so the kernel can switch between tasks.</p>
+            <p class="hero-lead-more">If you already know OS terms, see the <a>operation map</a> for boot flow and interrupts, or the <a>source catalog</a> for every <code class="font-mono">core/</code> and <code class="font-mono">pops/</code> file and how they link.</p>
+        </div>
+
+        <div class="terminal" role="region" aria-label="Demo terminal">
+            <div class="terminal-top">
+                <div aria-hidden="true" class="terminal-header">
+                    <div class="terminal-button"></div>
+                    <div class="terminal-button"></div>
+                    <div class="terminal-button"></div>
+                </div>
+                <div class="terminal-tabs" role="tablist">
+                    <button aria-controls="terminal-panel" aria-selected="true" class="terminal-tab" data-tab="shell" id="tab-shell" role="tab" type="button">Shell</button>
+                    <button aria-controls="terminal-panel" aria-selected="false" class="terminal-tab" data-tab="build" id="tab-build" role="tab" type="button">Host / build</button>
+                </div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-content font-mono" id="terminal-panel" role="tabpanel" aria-labelledby="tab-shell">help<br>built-ins: help clear halt hang stop uptime …  |  FS: write read rm mkdir go back listsys …  |  introspection: sysinfo mem cpu timer tasks syscalls  |  dol … (Dolphin)<br>sysinfo<br>boot: Multiboot2 tags  |  loader: from mmap/cmdline tags  |  RAM totals from memory map walk (see multiboot2.c)</div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<footer class="footer-popcorn">
+    <p>&copy; 2026 Knivier. Licensed under <a rel="noopener noreferrer">CC BY-NC-SA 4.0</a>.</p>
+</footer>
+
+</body></html>

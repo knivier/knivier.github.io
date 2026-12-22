@@ -13,11 +13,11 @@ window.POPCORN_LANDING = [
     {
         title: "Connect to a network",
         summary: "Popcorn can reach another computer over Ethernet or Wi-Fi.",
-        detail: "The development build joined Wi-Fi on a ThinkPad T14s and sent a ping to check the connection. Support depends on your hardware."
+        detail: "Type wifi -scan to find nearby networks on a supported ThinkPad T14s. Programs need network permission to use sockets."
     },
     {
         title: "Share processor time",
-        summary: "Several tasks can take turns using the same processor.",
-        detail: "A timer gives Popcorn regular chances to switch tasks. If one task is waiting for a keypress, another can use that time."
+        summary: "Popcorn distributes tasks across processor cores.",
+        detail: "The scheduler moves tasks between CPUs to balance the load. The ThinkPad T14s passed a 30-minute stress test using all 16 logical CPUs."
     }
 ];

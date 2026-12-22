@@ -63,14 +63,14 @@
 │   ├── pops/         # remaining C pops (Dolphin)
 │   └── includes/
 └── target/           # build outputs</pre>
-                <p>Only the linked ELF (and UEFI loader) run in the guest. Scripts are host-side.</p>
+                <p>Build scripts run on the host. The guest runs the kernel and user programs such as fetch and httpd.</p>
             </div>
         </details>
 
         <details class="doc-block">
             <summary>Boot</summary>
             <div class="doc-block__body">
-                <pre>UEFI: BOOTX64.EFI → handoff → kernel
+                <pre>UEFI: Cairn (BOOTX64.EFI) → handoff → kernel
 GRUB: Multiboot2 ISO → ELF @ 0x100000 → start
 
 start (kernel.asm)
@@ -86,8 +86,8 @@ start (kernel.asm)
             <div class="doc-block__body">
                 <pre>init / kmain bring-up (typical)
   multiboot / UEFI tags
-  idt + PIC
-  memory_init (PMM + VMM)
+  IDT + APIC
+  Unified Memory Engine (UME)
   timer + scheduler
   system calls + modules
   rust_init → driver registry + screen + keyboard
@@ -99,11 +99,8 @@ start (kernel.asm)
         <details class="doc-block">
             <summary>Syscalls</summary>
             <div class="doc-block__body">
-                <pre>open, read, write, close, ioctl
-gettime, sleep, yield
-malloc / free (heap)
-getcwd / chdir (where wired)</pre>
-                <p>Device calls go through the drive registry. Full ring-3 ABI is still ahead.</p>
+                <p>Rust and C programs run in user mode. They use the native ABI to ask the kernel to open files, spawn processes and exchange messages. The C runtime also provides POSIX functions such as <code>poll</code> and <code>posix_spawn</code>.</p>
+                <p>For example, <code>run -n fetch http://example.com/</code> grants the HTTP client network access. Without a network capability, it cannot open a socket.</p>
             </div>
         </details>
 
@@ -156,11 +153,10 @@ getcwd / chdir (where wired)</pre>
         </details>
 
         <details class="doc-block">
-            <summary>Caveats</summary>
+            <summary>Hardware tested in 0.8</summary>
             <div class="doc-block__body">
-                <p>Popcorn still lacks full isolation between programs.</p>
-                <p>Internal disks stay locked until an explicit install unlock.</p>
-                <p>Scheduler still uses bootstrap guards around early PIT ticks.</p>
+                <p>The reference machine was a ThinkPad T14s Gen 4 AMD with a Qualcomm WCN6855 Wi-Fi adapter. Popcorn used all 16 logical CPUs and enforced DMA isolation with AMD-Vi.</p>
+                <p><a href="https://github.com/knivier/Popcorn/releases/tag/0.8">Read the hardware and QEMU test results ↗</a></p>
             </div>
         </details>
     </section>

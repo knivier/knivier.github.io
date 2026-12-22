@@ -71,7 +71,7 @@ body.source-catalog-page {
 
 @media (max-width: 1024px) {
     .source-workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
     }
 
@@ -421,6 +421,7 @@ body.source-catalog-page {
 }
 
 .source-index {
+    overflow-x: auto;
     margin-top: 2rem;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);

@@ -1,6 +1,6 @@
 // Shared navigation, release and links. The source snapshot has its own version.
 window.POPCORN_SITE = {
-    version: "0.7",
+    version: "0.8",
 
     /** Portfolio home (relative to each Popcorn HTML file at site root). */
     portfolioHref: "index.html",
@@ -24,7 +24,7 @@ window.POPCORN_SITE = {
 
     external: {
         repo: "https://github.com/knivier/Popcorn",
-        changelog: "https://github.com/knivier/Popcorn/blob/main/CHANGELOG.md",
+        changelog: "https://github.com/knivier/Popcorn/releases/tag/0.8",
     },
 
     /**

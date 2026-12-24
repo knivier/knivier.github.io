@@ -11,13 +11,17 @@ h1 img {display:block;width:min(79vw,650px);margin:auto}
 .hero span {display:inline-flex;align-items:center;gap:.7em;color:#174e92;font-weight:600;font-size:.9rem}
 .hero span::before {content:"";width:8px;height:8px;background:#277add;box-shadow:0 0 0 5px #277add1a;border-radius:50%}
 svg {display:block;width:100%;height:clamp(155px,22vw,370px);margin-top:28px}
-#origins {width:min(86%,1060px);margin:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:9%;padding:70px 0 100px}
+nav {display:flex;gap:clamp(14px,3vw,40px)}
+.feature {position:relative;width:min(86%,1060px);margin:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:9%;padding:72px 0}
 h2 {font-size:clamp(2.3rem,4.2vw,4rem);letter-spacing:-.055em;line-height:1.06;margin:0;text-wrap:balance}
-#origins p {margin:0 0 1.4em;color:#ccdcf1;font-size:1.1rem}
-#origins a {color:#89ceff}
+.feature p {margin:0 0 1.4em;color:#ccdcf1;font-size:1.1rem}
+.feature p:last-child {margin-bottom:0}
+.feature + .feature {border-top:1px solid #ffffff24}
+#origins {position:absolute;top:0}
+.feature a {color:#89ceff}
 footer {border-top:1px solid #ffffff24}
 footer img {width:min(34vw,140px)}
 @media(max-width:760px){
-  #origins {grid-template-columns:1fr;gap:30px;padding:48px 0}
+  .feature {grid-template-columns:1fr;gap:30px;padding:48px 0}
   header,footer {font-size:.83rem}
 }

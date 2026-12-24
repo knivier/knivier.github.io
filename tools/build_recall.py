@@ -24,7 +24,7 @@ EDITIONS = {
     'popcorn': [
         ('8f7436e', 'The terminal', 'A single terminal introduced Popcorn and typed out the project story.', 'terminal'),
         ('554ce0a', 'A kernel you could explore', 'The 0.5 homepage paired a boot overview with two terminal views for building and running Popcorn.', 'shell'),
-        ('8f46321', 'The new P', 'I replaced the terminal with the mint logo, a plain-language introduction and a preview of 0.8.', 'native'),
+        ('8f46321', 'The new P', 'I replaced the terminal with the mint logo and a plain-language introduction.', 'native'),
     ],
     'activerse': [
         ('d54ee7a', 'The Java years', 'One page held the game engine, the wiki and a download for Activerse 1.1.2.', 'original'),
@@ -132,6 +132,10 @@ def snapshot(images, site, rev, title, caption, mode):
     # A separate document keeps local SVG fragment references inside the snapshot.
     # The parent timeline never parses or retains the HTML and images.
     target = ROOT / 'src/assets/recall' / f'{site}-{rev}.html'
+    if site == 'popcorn' and rev == '8f46321':
+        # Keep withdrawn material out of regenerated archives.
+        doc = re.sub(r'    <section class="preview".*?</section>\n', '', doc, flags=re.S)
+        doc = re.sub(r'        <a>Explore the [^<]+<span>.*?</span></a>\n', '', doc)
     target.write_text(doc, encoding='utf-8')
     version = sha256(doc.encode()).hexdigest()[:10]
     url = target.relative_to(ROOT).as_posix() + '?v=' + version

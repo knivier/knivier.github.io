@@ -102,8 +102,8 @@ h2 {font-size:clamp(36px,3.45vw,50px);letter-spacing:-.045em;line-height:1.1}
 }
 .kailos img {width:23%;height:auto;filter:drop-shadow(0 6px 12px #0a0d2144)}
 .project .kernel {
-  color:#00ff9d;gap:.1em;
-  background:radial-gradient(ellipse at 35% 60%,#00ff9d12,transparent 65%),#090e0d;
+  color:#e9f4ff;gap:.1em;
+  background:radial-gradient(ellipse at 35% 60%,#3589ff44,transparent 65%),#122744;
 }
 .kernel img {width:1.2em;height:1.2em}
 .kezar {background:linear-gradient(145deg,#d3ecea,#9cc5d9)}

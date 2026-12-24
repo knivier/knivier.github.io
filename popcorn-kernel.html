@@ -25,7 +25,7 @@
 <main class="kernel-main">
     <section class="kernel-hero">
         <h1>Kernel map</h1>
-        <p class="lead">Choose a path, then follow each step to see what Popcorn does.</p>
+        <p class="lead">This map documents the original Popcorn kernel. <a href="avalonos.html">Development continues in AvalonOS →</a></p>
     </section>
     <section class="diagram" aria-label="Interactive kernel map" hidden>
         <div class="paths" role="group" aria-label="Choose a path"></div>
@@ -51,26 +51,9 @@
         <h2 id="reference-heading">Technical reference</h2>
 
         <details class="doc-block">
-            <summary>Layout</summary>
-            <div class="doc-block__body">
-                <pre>Popcorn/
-├── scripts/          # core.sh, popcorn_build/, QEMU helpers
-├── src/
-│   ├── link.ld
-│   ├── core/         # C + asm kernel
-│   ├── rust/         # popcorn_kernel crate
-│   ├── uefi/         # BOOTX64.EFI loader
-│   ├── pops/         # remaining C pops (Dolphin)
-│   └── includes/
-└── target/           # build outputs</pre>
-                <p>Build scripts run on the host. The guest runs the kernel and user programs such as fetch and httpd.</p>
-            </div>
-        </details>
-
-        <details class="doc-block">
             <summary>Boot</summary>
             <div class="doc-block__body">
-                <pre>UEFI: Cairn (BOOTX64.EFI) → handoff → kernel
+                <pre>UEFI: BOOTX64.EFI → handoff → kernel
 GRUB: Multiboot2 ISO → ELF @ 0x100000 → start
 
 start (kernel.asm)
@@ -86,8 +69,8 @@ start (kernel.asm)
             <div class="doc-block__body">
                 <pre>init / kmain bring-up (typical)
   multiboot / UEFI tags
-  IDT + APIC
-  Unified Memory Engine (UME)
+  idt + PIC
+  memory_init (PMM + VMM)
   timer + scheduler
   system calls + modules
   rust_init → driver registry + screen + keyboard
@@ -99,64 +82,20 @@ start (kernel.asm)
         <details class="doc-block">
             <summary>Syscalls</summary>
             <div class="doc-block__body">
-                <p>Rust and C programs run in user mode. They use the native ABI to ask the kernel to open files, spawn processes and exchange messages. The C runtime also provides POSIX functions such as <code>poll</code> and <code>posix_spawn</code>.</p>
-                <p>For example, <code>run -n fetch http://example.com/</code> grants the HTTP client network access. Without a network capability, it cannot open a socket.</p>
+                <pre>open, read, write, close, ioctl
+gettime, sleep, yield
+malloc / free (heap)
+getcwd / chdir (where wired)</pre>
+                <p>Device calls go through the drive registry. This describes the original Popcorn interface.</p>
             </div>
         </details>
 
         <details class="doc-block">
-            <summary>Where to find the code</summary>
+            <summary>Caveats</summary>
             <div class="doc-block__body">
-                <table class="reading-table">
-                    <thead>
-                    <tr>
-                        <th>Concern</th>
-                        <th>Primary files</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>Entry / long mode</td>
-                        <td>core/kernel.asm, link.ld</td>
-                    </tr>
-                    <tr>
-                        <td>UEFI loader</td>
-                        <td>uefi/bootx64.c</td>
-                    </tr>
-                    <tr>
-                        <td>Init / shell</td>
-                        <td>core/init.c, core/shell.c, core/kernel.c</td>
-                    </tr>
-                    <tr>
-                        <td>Memory</td>
-                        <td>core/memory.c, core/vmm.c</td>
-                    </tr>
-                    <tr>
-                        <td>IRQ / timer / sched</td>
-                        <td>core/idt.c, irq.c, timer.c, scheduler.c</td>
-                    </tr>
-                    <tr>
-                        <td>Syscalls</td>
-                        <td>core/syscall.c</td>
-                    </tr>
-                    <tr>
-                        <td>Rust drivers / pops</td>
-                        <td>rust/popcorn_kernel/src/</td>
-                    </tr>
-                    <tr>
-                        <td>Build / CI</td>
-                        <td>scripts/core.sh, .github/workflows/ci.yml</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-
-        <details class="doc-block">
-            <summary>Hardware tested in 0.8</summary>
-            <div class="doc-block__body">
-                <p>The reference machine was a ThinkPad T14s Gen 4 AMD with a Qualcomm WCN6855 Wi-Fi adapter. Popcorn used all 16 logical CPUs and enforced DMA isolation with AMD-Vi.</p>
-                <p><a href="https://github.com/knivier/Popcorn/releases/tag/0.8">Read the hardware and QEMU test results ↗</a></p>
+                <p>Popcorn still lacks full isolation between programs.</p>
+                <p>Internal disks stay locked until an explicit install unlock.</p>
+                <p>Scheduler still uses bootstrap guards around early PIT ticks.</p>
             </div>
         </details>
     </section>

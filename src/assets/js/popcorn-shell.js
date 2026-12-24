@@ -23,9 +23,6 @@
         if (current === key) link.setAttribute('aria-current', 'page');
         nav.append(link);
     }
-    document.querySelectorAll('[data-version]').forEach(el => {
-        el.textContent = 'v' + site.version;
-    });
     document.querySelectorAll('[data-external]').forEach(el => {
         el.href = site.external[el.dataset.external];
     });

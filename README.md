@@ -42,7 +42,7 @@ Well...
 - Main Page: This is index.html and is the "root" for all my projects to stem out to.
 - Activerse: 2D Java game engine pages — `activerseinfo.html` (home), `actversions.html` (version log),
   `ActiWiki/` (wiki), and `Activerse/` (published JavaDoc API). Current release: **v1.4.2**.
-- The [Popcorn site](popcorn.html) includes a beginner overview, an interactive kernel map and a source explorer.
+- The [Popcorn site](popcorn.html) includes a beginner overview, an interactive kernel map and a link to [AvalonOS](avalonos.html).
 - Troll Game: This is on trollgameinfo.html and may be taken down and moved to a different website; troll game has been
   discontinued
 - [Graduation countdown](countdown.html) tracks Michigan semesters and the Class of 2030. Update the term dates in `src/assets/data/countdown.js` when U-M publishes new calendars.
@@ -52,18 +52,11 @@ Well...
 
 | Change | Where to edit |
 | --- | --- |
-| Release, navigation and GitHub links | [popcorn-site-config.js](src/assets/data/popcorn-site-config.js) |
-| What works today | Add or edit a title, summary and detail in [popcorn-landing-data.js](src/assets/data/popcorn-landing-data.js). |
+| Navigation and GitHub links | [popcorn-site-config.js](src/assets/data/popcorn-site-config.js) |
+| Inside the kernel | Add or edit a title, summary and detail in [popcorn-landing-data.js](src/assets/data/popcorn-landing-data.js). |
 | Introduction and project story | [popcorn.html](popcorn.html) and [aboutpopcorn.html](aboutpopcorn.html) |
 | Startup steps and diagrams | [popcorn-map.js](src/assets/data/popcorn-map.js) and [popcorn-kernel.html](popcorn-kernel.html) |
-| Roadmap and manual checkoffs | [popcorn-roadmap.js](src/assets/data/popcorn-roadmap.js) stores dates, history and task completion. |
-| Upcoming release | Edit the section with `id="coming"` in [popcorn.html](popcorn.html). |
-| Historical source snapshot | [popcorn-source-catalog.js](src/assets/data/popcorn-source-catalog.js) |
-
-For a release, change `version` in the site config and check the capability descriptions and kernel map against the release notes. The code explorer shows a separate snapshot. Update its `meta.version` only when its files and connections match that release.
-
-
-On [the roadmap](popcorn-roadmap.html), choose **Track locally** to check off tasks. These edits stay in the browser. To publish, export the checklist, use it to replace `src/assets/data/popcorn-roadmap.js`, update the month in `updated`, and commit the changes. Keep each task ID stable and unique. The first stage with unfinished tasks is marked in progress.
+| Project history | [Popcorn milestones](src/assets/data/popcorn-roadmap.js) |
 
 ## Site Recall
 

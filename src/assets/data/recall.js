@@ -63,8 +63,8 @@ window.SITE_RECALL = {
       "commit": "8f463213781fc690e26addbb2948285ab70c13a3",
       "date": "2026-12-18",
       "title": "The new P",
-      "caption": "I replaced the terminal with the mint logo, a plain-language introduction and a preview of 0.8.",
-      "url": "src/assets/recall/popcorn-8f46321.html?v=0559a8e052"
+      "caption": "I replaced the terminal with the mint logo and a plain-language introduction.",
+      "url": "src/assets/recall/popcorn-8f46321.html?v=e110d3f9f4"
     }
   ],
   "activerse": [

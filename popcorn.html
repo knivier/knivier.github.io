@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-    <meta name="description" content="Popcorn is an experimental operating system kernel by Agniva Ganguly. Version 0.8 adds Wi-Fi, TCP/IP and a journaled file system.">
-    <meta property="og:title" content="Popcorn 0.8 · The Communications Update">
-    <meta property="og:description" content="Popcorn now fetches web pages and serves files over Wi-Fi on a ThinkPad T14s.">
+    <meta name="description" content="Popcorn is an experimental operating system kernel by Agniva Ganguly. Development continues in AvalonOS.">
+    <meta property="og:title" content="Popcorn kernel archive | Knivier">
+    <meta property="og:description" content="Explore the kernel that led to AvalonOS.">
     <meta content="website" property="og:type">
-    <title>Popcorn 0.8 · The Communications Update</title>
+    <title>Popcorn kernel archive | Knivier</title>
     <link rel="icon" type="image/png" sizes="64x64" href="src/images/popcorn-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="src/assets/css/popcorn.css" rel="stylesheet">
@@ -27,44 +27,31 @@
 <main class="popcorn-main">
     <section class="hero" aria-labelledby="hero-brand">
         <div class="intro">
-            <p class="release"><span data-version>v0.8</span> Released · The Communications Update</p>
+            <p class="release">Kernel archive</p>
             <h1 id="hero-brand">Popcorn</h1>
-            <p class="lead">I’m building a kernel from scratch for modern computers. With Popcorn 0.8, my ThinkPad T14s fetched a web page over Wi-Fi and served a file back to my Mac. The two copies matched byte for byte.</p>
+            <p class="lead">Popcorn began as my experiment in writing a kernel from scratch. I’m continuing that work in AvalonOS, a closed-source operating system.</p>
             <div class="actions">
-                <a class="primary" href="https://github.com/knivier/Popcorn/releases/download/0.8/Popcorn0.8.img">Download 0.8 (.img, 128 MiB) <span>↓</span></a>
-                <a data-external="changelog" href="https://github.com/knivier/Popcorn/releases/tag/0.8">Release notes ↗</a>
+                <a class="primary" href="avalonos.html">Visit AvalonOS <span>→</span></a>
+                <a href="aboutpopcorn.html">About Popcorn →</a>
             </div>
         </div>
         <img class="hero-logo" src="src/images/popcorn.svg" width="300" height="300" alt="">
     </section>
 
-    <section class="preview" id="release" aria-labelledby="preview-heading">
-        <div id="coming">
-            <h2 id="preview-heading">What’s new in 0.8</h2>
-            <a href="popcorn-roadmap.html" data-popcorn-page-href="roadmap">View the roadmap →</a>
-        </div>
-        <ul>
-            <li>Join WPA2-Personal networks on the ThinkPad T14s with Qualcomm WCN6855 Wi-Fi.</li>
-            <li>Fetch pages and serve files over TCP/IP with <code>fetch</code> and <code>httpd</code>.</li>
-            <li>Run isolated Rust and C programs with explicit permissions for files, services and sockets.</li>
-            <li>Save files on PDFS, Popcorn’s new journaled file system.</li>
-            <li>Spread work across all 16 logical CPUs on the T14s.</li>
-        </ul>
-    </section>
     <section id="features" aria-labelledby="features-heading">
-        <h2 id="features-heading">What works today</h2>
+        <h2 id="features-heading">Inside the kernel</h2>
         <ul id="capabilities"></ul>
         <noscript><p>Popcorn can run programs, save files and connect to Wi-Fi on supported hardware.</p></noscript>
     </section>
     <section class="links" aria-label="Explore Popcorn">
         <a href="popcorn-kernel.html" data-popcorn-page-href="kernel">How it starts <span>Follow the steps from power-on to the first command.</span></a>
-        <a href="popcorn-source.html" data-popcorn-page-href="source">Explore the code <span>Browse an earlier snapshot and see how the files connect.</span></a>
+        <a href="popcorn-roadmap.html">Project history <span>From the first boot to AvalonOS.</span></a>
         <a href="aboutpopcorn.html#build">Run Popcorn <span>Try the kernel in a virtual machine.</span></a>
     </section>
 </main>
 
 <footer class="footer-popcorn" id="contact">
-    <p><a href="index.html#contact" data-inbox="2" title="Show email for bug reports">Report a bug</a> · <a data-external="repo" href="https://github.com/knivier/Popcorn">Source on GitHub ↗</a></p>
+    <p><a href="index.html#contact" data-inbox="2" title="Show email for bug reports">Report a bug</a> · <a data-external="repo" href="https://github.com/knivier/Popcorn">Popcorn on GitHub ↗</a></p>
     <p>&copy; 2026 Knivier · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a> · <a href="tos-ssp.html">Terms</a> · <a href="recall.html#popcorn">Site Recall ↗</a></p>
 </footer>
 <script src="src/assets/js/contact.js"></script>

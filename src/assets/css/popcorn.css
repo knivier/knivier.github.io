@@ -6,7 +6,6 @@ body {background:radial-gradient(ellipse at 77% 16%,#0d34295e,transparent 40%),#
 .popcorn-main a:hover {color:var(--accent)}
 .hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(52px,7vw,104px) 0}
 .release {font:500 .79rem "Fira Code",monospace;color:#b1c4bc}
-.release span {color:var(--accent);margin-right:8px}
 h1,h2,.links a {font-family:Sora,system-ui,sans-serif}
 h1 {font-size:clamp(3rem,7.7vw,6.5rem);line-height:1.08;letter-spacing:-.075em;margin:14px 0 22px;color:#f5fffa}
 .lead {max-width:43ch;font-size:clamp(1.07rem,1.55vw,1.32rem);color:#becdc7;line-height:1.6}
@@ -41,9 +40,3 @@ details p {margin:0 6% 24px 30%;max-width:58ch}
     summary::after {grid-area:1/2/3/3}
     details p {margin-left:0}
 }
-.preview {margin:36px 0 52px;padding:clamp(22px,4vw,48px);border:1px solid #00ff9d44;border-radius:24px;background:linear-gradient(115deg,#00ff9d13,#00ff9d03);display:grid;grid-template-columns:2fr 3fr;gap:28px}
-.preview h2 {max-width:12ch;line-height:1.14;color:var(--accent)}
-.preview ul {display:grid;gap:12px;list-style:none}
-.preview li {padding-left:22px;position:relative}
-.preview li::before {content:"+";color:var(--accent);position:absolute;left:0}
-@media(max-width:730px){.preview {grid-template-columns:1fr}.preview h2{max-width:none}}

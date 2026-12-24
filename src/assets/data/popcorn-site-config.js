@@ -1,7 +1,5 @@
-// Shared navigation, release and links. The source snapshot has its own version.
+// Navigation for the Popcorn archive.
 window.POPCORN_SITE = {
-    version: "0.8",
-
     /** Portfolio home (relative to each Popcorn HTML file at site root). */
     portfolioHref: "index.html",
 
@@ -11,20 +9,19 @@ window.POPCORN_SITE = {
         about: "aboutpopcorn.html",
         roadmap: "popcorn-roadmap.html",
         kernel: "popcorn-kernel.html",
-        source: "popcorn-source.html",
+        avalon: "avalonos.html",
     },
 
     navigation: {
         about: "About",
-        roadmap: "Roadmap",
+        roadmap: "History",
         kernel: "Kernel map",
-        source: "Code",
+        avalon: "AvalonOS",
         portfolio: "Portfolio ↗",
     },
 
     external: {
         repo: "https://github.com/knivier/Popcorn",
-        changelog: "https://github.com/knivier/Popcorn/releases/tag/0.8",
     },
 
     /**

@@ -29,10 +29,10 @@
     <p>The computer starts with a small built-in program called firmware. It finds a loader, which puts Popcorn into memory and hands it control.</p>
     <p>Popcorn then works out which memory it can use, sets up a clock and connects to devices like the keyboard and screen. Once those pieces are ready, it displays a prompt where you can type commands.</p>
     <h2>How far along is it?</h2>
-    <p>Popcorn is experimental. You can try it in a virtual computer and use its built-in tools. I plan to build an operating system on top of this kernel. <a href="popcorn.html#release">See what’s new in 0.8.</a></p>
+    <p>Popcorn was the starting point for <a href="avalonos.html">AvalonOS</a>. I’m now developing the kernel and operating system together as a closed-source project.</p>
     <details>
         <summary>How the kernel is designed</summary>
-        <p>I’m combining two approaches. A monolithic kernel runs many services together. An exokernel gives software more direct control over hardware resources. I’m exploring how to keep the core small while letting new devices and commands share its services.</p>
+        <p>I combined two approaches. A monolithic kernel runs many services together. An exokernel gives software more direct control over hardware resources. I explored how to keep the core small while letting new devices and commands share its services.</p>
         <p>Assembly and C handle startup and basic resource management. Rust handles many device drivers, the pieces of code that translate between the kernel and hardware.</p>
         <a href="popcorn-kernel.html">Explore the kernel map →</a>
     </details>

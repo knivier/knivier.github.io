@@ -8,7 +8,7 @@ window.SITE_MAP = {
         { id: "home", title: "Portfolio" },
         { id: "kailos", title: "Kailos", icon: "kailos-icon.png" },
         { id: "kezar", title: "Kezar", icon: "kezar-icon.png" },
-        { id: "popcorn", title: "Popcorn", icon: "popcorn.svg" },
+        { id: "popcorn", title: "AvalonOS & Popcorn", icon: "avalonos-core-symbol.svg" },
         { id: "activerse", title: "Activerse", icon: "activerse-logo.png" },
         { id: "origin", title: "Origin guides" },
         { id: "frontier", title: "Frontier guides" },
@@ -69,7 +69,7 @@ window.SITE_MAP = {
         {
             title: "Primary Projects",
             href: "index.html#projects",
-            description: "Popcorn, Kailos, SkyCell, and Kezar.",
+            description: "AvalonOS, Kailos, SkyCell, and Kezar.",
             category: "home",
             tags: ["projects", "featured"]
         },
@@ -123,10 +123,9 @@ window.SITE_MAP = {
         { title: "GIFs", href: "kezar-privacy.html#gifs", category: "kezar", description: "Privacy when searching for GIFs." },
         { title: "Full Access", href: "kezar-privacy.html#full-access", category: "kezar", description: "What the keyboard permission allows." },
         { title: "Delete your data", href: "kezar-privacy.html#deleting", category: "kezar", description: "Remove your account and saved data." },
-        { title: "Popcorn 0.8 · The Communications Update", href: "popcorn.html#release", category: "popcorn", description: "Wi-Fi, TCP/IP, isolated programs and the PDFS file system." },
+        { title: "AvalonOS", href: "avalonos.html", category: "popcorn", description: "Closed-source operating system continuing the Popcorn kernel." },
         { title: "Run Popcorn", href: "aboutpopcorn.html#build", category: "popcorn", description: "Build and launch Popcorn in QEMU." },
-        { title: "Roadmap", href: "popcorn-roadmap.html", category: "popcorn", description: "Completed milestones, current work and estimated dates." },
-        { title: "Release notes", href: "https://github.com/knivier/Popcorn/releases/tag/0.8", category: "popcorn", description: "Read the Popcorn 0.8 release notes." },
+        { title: "Popcorn history", href: "popcorn-roadmap.html", category: "popcorn", description: "The milestones that led to AvalonOS." },
         { title: "Activerse Origin", href: "activerse.html#origin", category: "activerse", description: "2D game development in Java." },
         { title: "Activerse Frontier", href: "activerse.html#frontier", category: "activerse", description: "3D framework built with Rust." },
         { title: "Origin releases", href: "https://github.com/knivier/Activerse/releases", category: "activerse", description: "Downloads and version history." },
@@ -148,7 +147,7 @@ window.SITE_MAP = {
         { title: "Buy me a coffee", href: "https://buymeacoffee.com/knivier", category: "external", description: "Support my work." },
         // Popcorn
         {
-            title: "Popcorn home",
+            title: "Popcorn archive",
             href: "popcorn.html",
             description: "See what Popcorn can do and explore how it works.",
             category: "popcorn",
@@ -174,13 +173,6 @@ window.SITE_MAP = {
             description: "Follow startup, keyboard input, timer ticks and system calls.",
             category: "popcorn",
             tags: ["boot", "vmm", "scheduler"]
-        },
-        {
-            title: "Source catalog",
-            href: "popcorn-source.html",
-            description: "Explore an earlier snapshot of the kernel file by file.",
-            category: "popcorn",
-            tags: ["source", "catalog", "graph"]
         },
         {
             title: "Popcorn on GitHub",

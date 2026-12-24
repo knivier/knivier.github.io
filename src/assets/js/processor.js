@@ -8,7 +8,7 @@
     ['Activerse', 'Frontier', 'Rust / 3D'],
     ['Activerse', 'Origin', 'Java / 2D'],
     ['Personal', 'Portfolio', 'Web'],
-    ['', 'Popcorn', 'x86_64 kernel']
+    ['', 'AvalonOS', 'Operating system']
   ];
   let queue = [];
   let last = projects.at(-1);

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="AvalonOS">
+  <defs>
+    <linearGradient id="arch" gradientUnits="userSpaceOnUse" x1="45" y1="25" x2="190" y2="180">
+      <stop stop-color="#348DFF"/>
+      <stop offset="1" stop-color="#1743C3"/>
+    </linearGradient>
+    <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="31" y1="175" x2="211" y2="235">
+      <stop stop-color="#5ACBFF"/>
+      <stop offset="1" stop-color="#2677EA"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#arch)" d="M18 217 L110 35 Q115 24 128 24 Q140 24 145 35 L184 109 L153 115 L128 67 L87 149 L127 140 L110 174 L70 183 L53 217 Q50 222 46 222 L22 222 Q16 222 18 217 Z"/>
+  <path fill="url(#water)" d="M196 121 L238 213 Q242 222 233 222 L208 222 Q204 222 201 217 L177 166 L121 178 L138 144 L196 121 Z"/>
+
+</svg>

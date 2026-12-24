@@ -45,11 +45,39 @@
     </section>
     <section class="feature" id="popcorn" aria-labelledby="popcorn-title">
       <span id="origins" aria-hidden="true"></span>
-      <h2 id="popcorn-title">Inside Popcorn</h2>
       <div>
-        <!-- Public kernel notes. Add short updates here. -->
-        <p>I started Popcorn to understand what happens between pressing the power button and typing the first command. Today I’m developing the kernel privately alongside AvalonOS.</p>
+        <h2 id="popcorn-title">Inside Popcorn</h2>
         <a href="popcorn.html">Visit the Popcorn archive →</a>
+      </div>
+      <div>
+        <p>Popcorn is the x86-64 kernel behind AvalonOS. I’m continuing its development privately and testing it in QEMU and on my ThinkPad T14s Gen 4 AMD.</p>
+        <p>On the ThinkPad, Popcorn boots from USB through its own UEFI loader, Cairn. It passed a 30-minute stress test with all 16 logical CPUs on the Ryzen 7 PRO 7840U active.</p>
+      </div>
+      <div class="kernel-notes">
+        <h3>What works today</h3>
+        <dl>
+          <div>
+            <dt>Processes and memory</dt>
+            <dd>Popcorn runs Rust and C programs in isolated address spaces. Each program gets explicit access to files and network connections. Popcorn uses AMD-Vi to restrict each device to its assigned memory.</dd>
+          </div>
+          <div>
+            <dt>Graphics and input</dt>
+            <dd>The Radeon 780M display driver supports tear-free output. A test compositor displayed 2,521 frames on the ThinkPad without missing one. The touchpad, TrackPoint and USB mice all work.</dd>
+          </div>
+          <div>
+            <dt>Storage</dt>
+            <dd>Popcorn supports NVMe drives, USB storage and FAT32. Its own file system, PDFS, journals changes to file and directory metadata so it can recover after a power loss.</dd>
+          </div>
+          <div>
+            <dt>Networking</dt>
+            <dd>Popcorn supports TCP/IP and WPA2 Wi-Fi on the ThinkPad’s Qualcomm WCN6855. I used it to fetch a web page and serve a file back to my Mac over Wi-Fi.</dd>
+          </div>
+        </dl>
+      </div>
+      <h3>What’s next</h3>
+      <div>
+        <!-- Public kernel plans. Keep these separate from tested features. -->
+        <p>I’m working on WPA3 and giving apps a way to join Wi-Fi networks. Longer term, I want the laptop to sleep when I close the lid, wake when I open it, and use the GPU to draw the AvalonOS desktop.</p>
       </div>
     </section>
   </main>
